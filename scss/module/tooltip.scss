@@ -1,8 +1,8 @@
 @use "../mixins/fonts";
 
 [data-tooltip] {
-  --tooltip-bg-color: var(--base-800);
-  --tooltip-color: var(--base-100);
+  --tooltip-bg-color: var(--base-500);
+  --tooltip-color: var(--text-color);
   --tooltip-position-area: top;
 
   &[data-tooltip-position="top"] { --tooltip-position-area: top; }
@@ -29,7 +29,7 @@
 
   anchor-scope: --tooltip-anhor;
   cursor: help;
-  border-bottom: 1px dotted #666;
+  border-bottom: var(--tooltip-bg-color) dotted 1px;
 
   &:hover {
     anchor-name: --tooltip-anhor;
