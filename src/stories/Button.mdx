@@ -1,0 +1,54 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as ButtonStories from './Button.stories';
+
+<Meta of={ButtonStories} />
+
+# Button
+
+Buttons are used to trigger actions.
+
+## Usage
+
+Buttons are standard HTML `<button>` elements.
+
+```html
+<button>Click me</button>
+```
+
+### Default Example
+
+<Canvas of={ButtonStories.Default} />
+
+### Icon Button
+
+To create an icon button, add the `icon` class to the button.
+
+<Canvas of={ButtonStories.IconButton} />
+
+### Button with Tooltip
+
+Buttons can also have tooltips by using the `data-tooltip` attribute.
+
+<Canvas of={ButtonStories.WithTooltip} />
+
+### Interactive States
+
+The following examples show the different interactive states of the button: Hover, Focus, Active, and Disabled.
+
+<Canvas of={ButtonStories.AllStates} />
+
+## Properties
+
+The button's appearance is controlled by the following CSS variables in `scss/module/colors.css`:
+
+- `--button-background-color`: The background color of the button.
+- `--button-background-hover`: The background color when hovering over the button.
+- `--button-text-color`: The text color of the button.
+
+These variables have different values for light and dark modes.
+
+## Controls
+
+Use the controls below to experiment with the button.
+
+<Controls />
