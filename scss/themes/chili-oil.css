@@ -1,0 +1,7 @@
+body.chili-oil {
+  --base: var(--chili-oil);
+  --warning: var(--acacia);
+  --success: var(--magical-forest);
+  --info: var(--marina);
+  --error: var(--amaranth);
+}

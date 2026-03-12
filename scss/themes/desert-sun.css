@@ -1,0 +1,7 @@
+body.desert-sun {
+  --base: var(--desert-sun);
+  --warning: var(--acacia);
+  --success: var(--magical-forest);
+  --info: var(--marina);
+  --error: var(--amaranth);
+}

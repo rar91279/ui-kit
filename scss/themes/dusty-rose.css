@@ -1,0 +1,7 @@
+body.dusty-rose {
+  --base: var(--dusty-rose);
+  --warning: var(--acacia);
+  --success: var(--magical-forest);
+  --info: var(--marina);
+  --error: var(--amaranth);
+}

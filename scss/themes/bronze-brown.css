@@ -1,0 +1,7 @@
+body.bronze-brown {
+  --base: var(--bronze-brown);
+  --warning: var(--acacia);
+  --success: var(--magical-forest);
+  --info: var(--marina);
+  --error: var(--amaranth);
+}

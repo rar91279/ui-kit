@@ -1,0 +1,7 @@
+body.burnished-lilac {
+  --base: var(--burnished-lilac);
+  --warning: var(--acacia);
+  --success: var(--magical-forest);
+  --info: var(--marina);
+  --error: var(--amaranth);
+}

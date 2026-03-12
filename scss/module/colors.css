@@ -37,15 +37,16 @@
 
   --lions-blue: var(--lyons-blue);
 
-  --warning: var(--acacia);
-  --success: var(--magical-forest);
-  --info: var(--marina);
-  --error: var(--amaranth);
+
 }
 
 /* Theme colors */
 body {
   --base: var(--lions-blue);
+  --warning: var(--acacia);
+  --success: var(--magical-forest);
+  --info: var(--marina);
+  --error: var(--amaranth);
 
   /* Warning Palette */
   --warning-50: oklch(from var(--warning) 99% 0.005 h);
@@ -66,10 +67,10 @@ body {
   --success-300: oklch(from var(--success) 70% 0.08 h);
   --success-400: oklch(from var(--success) 60% 0.10 h);
   --success-500: var(--success);
-  --success-600: oklch(from var(--success) 30% 0.10 h);
-  --success-700: oklch(from var(--success) 25% 0.08 h);
+  --success-600: oklch(from var(--success) 40% 0.10 h);
+  --success-700: oklch(from var(--success) 30% 0.08 h);
   --success-800: oklch(from var(--success) 20% 0.06 h);
-  --success-900: oklch(from var(--success) 15% 0.04 h);
+  --success-900: oklch(from var(--success) 10% 0.04 h);
 
   /* Info Palette */
   --info-50: oklch(from var(--info) 99% 0.005 h);
@@ -78,10 +79,10 @@ body {
   --info-300: oklch(from var(--info) 70% 0.08 h);
   --info-400: oklch(from var(--info) 60% 0.10 h);
   --info-500: var(--info);
-  --info-600: oklch(from var(--info) 30% 0.10 h);
-  --info-700: oklch(from var(--info) 25% 0.08 h);
+  --info-600: oklch(from var(--info) 40% 0.10 h);
+  --info-700: oklch(from var(--info) 30% 0.08 h);
   --info-800: oklch(from var(--info) 20% 0.06 h);
-  --info-900: oklch(from var(--info) 15% 0.04 h);
+  --info-900: oklch(from var(--info) 10% 0.04 h);
 
   /* Error Palette */
   --error-50: oklch(from var(--error) 99% 0.005 h);
@@ -90,10 +91,10 @@ body {
   --error-300: oklch(from var(--error) 70% 0.08 h);
   --error-400: oklch(from var(--error) 60% 0.10 h);
   --error-500: var(--error);
-  --error-600: oklch(from var(--error) 30% 0.10 h);
-  --error-700: oklch(from var(--error) 25% 0.08 h);
+  --error-600: oklch(from var(--error) 40% 0.10 h);
+  --error-700: oklch(from var(--error) 30% 0.08 h);
   --error-800: oklch(from var(--error) 20% 0.06 h);
-  --error-900: oklch(from var(--error) 15% 0.04 h);
+  --error-900: oklch(from var(--error) 10% 0.04 h);
 
   /* Base Palette - dynamically deriving from base variable */
   --base-50: oklch(from var(--base) 99% 0.005 h);
@@ -102,75 +103,40 @@ body {
   --base-300: oklch(from var(--base) 70% 0.08 h);
   --base-400: oklch(from var(--base) 60% 0.10 h);
   --base-500: var(--base);
-  --base-600: oklch(from var(--base) 30% 0.10 h);
-  --base-700: oklch(from var(--base) 25% 0.08 h);
+  --base-600: oklch(from var(--base) 40% 0.10 h);
+  --base-700: oklch(from var(--base) 30% 0.08 h);
   --base-800: oklch(from var(--base) 20% 0.06 h);
-  --base-900: oklch(from var(--base) 15% 0.04 h);
+  --base-900: oklch(from var(--base) 10% 0.04 h);
 
   --body-bg: var(--base-50);
-  --body-color: var(--base-900);
-}
+  --body-color: var(--base-800);
 
-body.fanfare {
-  --base: var(--fanfare);
+  --button-background-color: var(--base-400);
+  --button-background-hover: oklch(from var(--button-background-color) calc(l + 0.05) c h);
+  --button-text-color: var(--base-50);
 }
-
-body.lava-falls {
-  --base: var(--lava-falls);
-}
-
-body.winterberry {
-  --base: var(--winterberry);
-}
-
-body.hot-chocolate {
-  --base: var(--hot-chocolate);
-}
-
-body.desert-sun {
-  --base: var(--desert-sun);
-}
-
-body.burnished-lilac { --base: var(--burnished-lilac); }
-body.teaberry { --base: var(--teaberry); }
-body.pale-banana { --base: var(--pale-banana); }
-body.mandarin-orange { --base: var(--mandarin-orange); }
-body.tickled-pink { --base: var(--tickled-pink); }
-body.amethyst-orchid { --base: var(--amethyst-orchid); }
-body.caramel { --base: var(--caramel); }
-body.dutch-canal { --base: var(--dutch-canal); }
-body.shale-green { --base: var(--shale-green); }
-body.muskmelon { --base: var(--muskmelon); }
-body.alexandrite { --base: var(--alexandrite); }
-body.dusty-rose { --base: var(--dusty-rose); }
-body.tea-rose { --base: var(--tea-rose); }
-body.burnt-sienna { --base: var(--burnt-sienna); }
-body.lavender-blue { --base: var(--lavender-blue); }
-body.poppy-red { --base: var(--poppy-red); }
-body.salted-lime { --base: var(--salted-lime); }
-body.chili-oil { --base: var(--chili-oil); }
-body.fig { --base: var(--fig); }
-body.bronze-mist { --base: var(--bronze-mist); }
-body.lemon-grass { --base: var(--lemon-grass); }
-body.brandied-melon { --base: var(--brandied-melon); }
-body.lyons-blue { --base: var(--lyons-blue); }
-body.damson { --base: var(--damson); }
-body.primrose-pink { --base: var(--primrose-pink); }
-body.bronze-brown { --base: var(--bronze-brown); }
 
 body.dark {
-  --body-bg: var(--base-900);
-  --body-color: var(--base-50);
+  --body-bg: var(--base-800);
+  --text-color: var(--base-50);
+
+  --button-background-color: var(--base-50);
+  --button-background-hover: oklch(from var(--button-background-color) calc(l - 0.05) c h);
+  --button-text-color: var(--base-900);
 }
 
 body {
   background-color: var(--body-bg);
-  color: var(--body-color);
+  color: var(--text-color);
 }
 
 @media (prefers-color-scheme: dark) {
   body:not(.light) {
-    --body-bg: var(--base-900);
-    --body-color: var(--base-50);
+    --body-bg: var(--base-800);
+    --text-color: var(--base-50);
+
+    --button-background-color: var(--base-50);
+    --button-background-hover: oklch(from var(--button-background-color) calc(l - 0.05) c h);
+    --button-text-color: var(--base-800);
   }
 }

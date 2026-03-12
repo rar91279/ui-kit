@@ -1,0 +1,7 @@
+body.dutch-canal {
+  --base: var(--dutch-canal);
+  --warning: var(--acacia);
+  --success: var(--magical-forest);
+  --info: var(--marina);
+  --error: var(--amaranth);
+}
