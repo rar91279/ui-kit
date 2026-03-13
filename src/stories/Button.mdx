@@ -117,9 +117,10 @@ These variables are primarily set in `scss/module/colors.css` but can be overrid
 
 ## Implementation Details
 
-The button system is built using a two-tier approach:
-1. **Variable Configuration**: Variables are scoped within a `button` block using attribute and class selectors to determine dimensions, shapes, and color palettes.
-2. **Base Styling**: A secondary `button` block applies these variables to standard CSS properties, ensuring a consistent look and feel across all variants.
+The button system is built using a three-tier approach:
+1. **Layered Architecture**: Uses CSS Cascade Layers (`@layer`) to manage specificity. The layers are ordered as `base, tokens, components, utilities`. This ensures that component styles can be easily overridden by unlayered or utility-layer styles.
+2. **Variable Configuration**: Variables are scoped within a `button` block using attribute and class selectors to determine dimensions, shapes, and color palettes.
+3. **Base Styling**: A secondary `button` block applies these variables to standard CSS properties, ensuring a consistent look and feel across all variants.
 
 All interactive states (Hover, Focus, Active, Disabled) are handled through CSS pseudo-classes and synchronized across all shapes and color variants.
 

@@ -1,3 +1,4 @@
+@layer theme {
 body.primrose-pink {
   --base: var(--primrose-pink);
   --warning: var(--acacia);
@@ -5,3 +6,6 @@ body.primrose-pink {
   --info: var(--marina);
   --error: var(--amaranth);
 }
+
+}
+

@@ -1,3 +1,4 @@
+@layer theme {
 body.bronze-mist {
   --base: var(--bronze-mist);
   --warning: var(--acacia);
@@ -5,3 +6,6 @@ body.bronze-mist {
   --info: var(--marina);
   --error: var(--amaranth);
 }
+
+}
+

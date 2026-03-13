@@ -1,3 +1,4 @@
+@layer theme {
 body.burnt-sienna {
   --base: var(--burnt-sienna);
   --warning: var(--acacia);
@@ -5,3 +6,6 @@ body.burnt-sienna {
   --info: var(--marina);
   --error: var(--amaranth);
 }
+
+}
+

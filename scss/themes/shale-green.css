@@ -1,3 +1,4 @@
+@layer theme {
 body.shale-green {
   --base: var(--shale-green);
   --warning: var(--acacia);
@@ -5,3 +6,6 @@ body.shale-green {
   --info: var(--marina);
   --error: var(--amaranth);
 }
+
+}
+

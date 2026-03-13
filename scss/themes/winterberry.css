@@ -1,3 +1,4 @@
+@layer theme {
 body.winterberry {
   --base: var(--winterberry);
   --warning: var(--acacia);
@@ -5,3 +6,6 @@ body.winterberry {
   --info: var(--marina);
   --error: var(--amaranth);
 }
+
+}
+

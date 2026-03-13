@@ -1,3 +1,4 @@
+@layer theme {
 body.hot-chocolate {
   --base: var(--hot-chocolate);
   --warning: var(--acacia);
@@ -5,3 +6,6 @@ body.hot-chocolate {
   --info: var(--marina);
   --error: var(--amaranth);
 }
+
+}
+

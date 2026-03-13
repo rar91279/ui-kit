@@ -5,6 +5,19 @@ import {Meta, ColorPalette, ColorItem} from '@storybook/addon-docs/blocks';
 # Color Palette
 
 This page demonstrates the dynamic color palette generated from a base color.
+
+## Architecture
+
+The style system uses **CSS Cascade Layers (`@layer`)** to manage specificity:
+1. **base**: Global resets and base styles.
+2. **tokens**: Core design tokens (colors and spacings).
+3. **theme**: Theme-specific variable overrides.
+4. **components**: Component-level styling.
+5. **utilities**: High-specificity utility classes.
+
+Colors are defined in `scss/module/colors.css` within the `tokens` layer, while theme overrides in `scss/themes/*.css` occupy the `theme` layer.
+
+## Themes
 - **Theme**: Toggle between predefined themes like **Fanfare** or **Lava Falls**.
 - **Color Scheme**: Manually switch between **Light** and **Dark** modes (or follow **System** preferences).
 

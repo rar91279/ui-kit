@@ -1,3 +1,4 @@
+@layer theme {
 body.brandied-melon {
   --base: var(--brandied-melon);
   --warning: var(--acacia);
@@ -5,3 +6,6 @@ body.brandied-melon {
   --info: var(--marina);
   --error: var(--amaranth);
 }
+
+}
+

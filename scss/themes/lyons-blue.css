@@ -1,3 +1,4 @@
+@layer theme {
 body.lyons-blue {
   --base: var(--lyons-blue);
   --warning: var(--acacia);
@@ -5,3 +6,6 @@ body.lyons-blue {
   --info: var(--marina);
   --error: var(--amaranth);
 }
+
+}
+

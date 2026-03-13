@@ -1,7 +1,14 @@
+/**
+ * @module spacings.css
+ * Defines the core spacing tokens and layout variables.
+ * Participates in the 'base' layer to ensure low specificity for global tokens.
+ */
+@layer base {
 :root {
   --spacing: 0.425rem;
   --xs-spacing: calc(var(--spacing) * 0.25);
   --s-spacing: calc(var(--spacing) * 0.5);
   --l-spacing: calc(var(--spacing) * 2);
   --xl-spacing: calc(var(--spacing) * 4);
+}
 }

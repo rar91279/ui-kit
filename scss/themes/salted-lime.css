@@ -1,3 +1,4 @@
+@layer theme {
 body.salted-lime {
   --base: var(--salted-lime);
   --warning: var(--acacia);
@@ -5,3 +6,6 @@ body.salted-lime {
   --info: var(--marina);
   --error: var(--amaranth);
 }
+
+}
+

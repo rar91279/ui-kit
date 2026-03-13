@@ -1,3 +1,4 @@
+@layer theme {
 body.amethyst-orchid {
   --base: var(--amethyst-orchid);
   --warning: var(--acacia);
@@ -5,3 +6,6 @@ body.amethyst-orchid {
   --info: var(--marina);
   --error: var(--amaranth);
 }
+
+}
+
