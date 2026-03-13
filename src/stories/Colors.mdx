@@ -15,13 +15,33 @@ The style system uses **CSS Cascade Layers (`@layer`)** to manage specificity:
 4. **components**: Component-level styling.
 5. **utilities**: High-specificity utility classes.
 
-Colors are defined in `scss/module/colors.css` within the `tokens` layer, while theme overrides in `scss/themes/*.css` occupy the `theme` layer.
+Colors are defined in `scss/module/colors.css` within the `tokens` layer, while theme overrides in `scss/themes/*.css` occupy the `theme` layer. For a detailed breakdown, see the **[Architecture Documentation](./?path=/docs/theme-architecture--docs)**.
+
+## OKLCH Color Model
+
+We use the modern **OKLCH** color function for all design system colors. OKLCH is superior to older models like RGB, HSL, or Hex because it is **perceptually uniform**: changing the lightness (L) of a color does not affect its perceived hue (H).
+
+### Perception and Palette Derivation
+
+The semantic and base palettes (e.g., `--base-50` to `--base-900`) are dynamically generated using the **`oklch(from var(--color) ...)`** syntax. This allows us to manipulate the lightness and chroma of a base color while preserving its hue.
+
+Example derivation logic in `colors.css`:
+
+```css
+/* Derive level 100 (light variant) */
+--base-100: oklch(from var(--base) 90% 0.04 h);
+
+/* Derive level 600 (dark variant) */
+--base-600: oklch(from var(--base) 40% 0.10 h);
+```
+
+- **L (Lightness)**: Varies from 99% (level 50) to 10% (level 900) to create a consistent contrast scale.
+- **C (Chroma)**: Higher for mid-range colors (to make them "pop") and lower for light/dark extremes (to maintain neutrality).
+- **H (Hue)**: Inherited from the base variable, ensuring all levels belong to the same color family.
 
 ## Themes
 - **Theme**: Toggle between predefined themes like **Fanfare** or **Lava Falls**.
 - **Color Scheme**: Manually switch between **Light** and **Dark** modes (or follow **System** preferences).
-
-
 
 <ColorPalette>
     <ColorItem

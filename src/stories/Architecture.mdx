@@ -1,0 +1,51 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Theme/Architecture" />
+
+# Architecture: CSS Cascade Layers
+
+The design system uses modern **CSS Cascade Layers (`@layer`)** to manage specificity, prevent style collisions, and provide a clear hierarchy for customization.
+
+## Global Layer Order
+
+The layer order is explicitly defined in `scss/module/colors.css` at the entry point of the style system:
+
+```css
+@layer base, tokens, theme, components, utilities;
+```
+
+This order defines that styles in later layers (e.g., `components`) override styles in earlier layers (e.g., `tokens`), regardless of the selector's specificity. **Unlayered styles always have the highest specificity.**
+
+## Layer Definitions
+
+### 1. `base`
+Contains fundamental resets, typography defaults, and base spacing tokens.
+- **Role**: Establish the baseline for all elements.
+- **Files**: `spacings.css`, `typography.scss`.
+
+### 2. `tokens`
+Contains core design tokens defined as CSS variables.
+- **Role**: Define the raw "ingredients" of the design system (colors, scales).
+- **Files**: `colors.css`.
+
+### 3. `theme`
+Dedicated to theme-specific overrides. Each theme (e.g., `alexandrite.css`, `lava-falls.css`) wraps its variables in this layer.
+- **Role**: Override tokens for specific contexts or themes.
+- **Files**: `scss/themes/*.css`.
+
+### 4. `components`
+Contains the structural styles for UI components like Buttons and Tooltips.
+- **Role**: Define the appearance and behavior of specific components.
+- **Files**: `buttons.scss`, `tooltip.scss`.
+
+### 5. `utilities`
+Reserved for high-specificity utility classes that need to override any component or base style.
+- **Role**: Provide surgical style overrides.
+
+---
+
+## Why Layers?
+
+1.  **Specificity Control**: No more "specificity wars." A simple selector in the `components` layer will correctly override a highly specific selector in the `base` layer.
+2.  **Customization**: Developers can easily override component styles by writing unlayered CSS or using utility classes.
+3.  **Hierarchy**: Provides a predictable model for where styles should live and how they interact.
