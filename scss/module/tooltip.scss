@@ -1,44 +1,61 @@
 @use "../mixins/fonts";
 
-[data-tooltip] {
+body {
   --tooltip-bg-color: var(--base-500);
-  --tooltip-color: var(--text-color);
+  --tooltip-color: var(--base-50);
   --tooltip-position-area: top;
+}
 
+body.dark {
+  --tooltip-bg-color: var(--base-500);
+  --tooltip-color: var(--base-50);
+  --tooltip-position-area: top;
+}
+
+@media (prefers-color-scheme: dark) {
+  body:not(.light) {
+    --tooltip-bg-color: var(--base-500);
+    --tooltip-color: var(--base-50);
+    --tooltip-position-area: top;
+  }
+}
+
+[data-tooltip] {
   &[data-tooltip-position="top"] { --tooltip-position-area: top; }
   &[data-tooltip-position="bottom"] { --tooltip-position-area: bottom; }
   &[data-tooltip-position="left"] { --tooltip-position-area: left; }
   &[data-tooltip-position="right"] { --tooltip-position-area: right; }
 
-  &[data-tooltip-position*="-"] {
-    --tooltip-pos-start: center;
-    --tooltip-pos-end: center;
-
-    &[data-tooltip-position^="top"] { --tooltip-pos-start: top; }
-    &[data-tooltip-position^="bottom"] { --tooltip-pos-start: bottom; }
-    &[data-tooltip-position^="left"] { --tooltip-pos-start: left; }
-    &[data-tooltip-position^="right"] { --tooltip-pos-start: right; }
-
-    &[data-tooltip-position$="top"] { --tooltip-pos-end: top; }
-    &[data-tooltip-position$="bottom"] { --tooltip-pos-end: bottom; }
-    &[data-tooltip-position$="left"] { --tooltip-pos-end: left; }
-    &[data-tooltip-position$="right"] { --tooltip-pos-end: right; }
-
-    --tooltip-position-area: var(--tooltip-pos-start) var(--tooltip-pos-end);
+  &[data-tooltip-position^="top-"] {
+    &[data-tooltip-position$="-left"]{ --tooltip-position-area: top left; }
+    &[data-tooltip-position$="-right"]{ --tooltip-position-area: top right; }
   }
-
-  anchor-scope: --tooltip-anhor;
+  &[data-tooltip-position^="bottom-"] {
+    &[data-tooltip-position$="-left"]{ --tooltip-position-area: bottom left; }
+    &[data-tooltip-position$="-right"]{ --tooltip-position-area: bottom right; }
+  }
+  &[data-tooltip-position^="left-"] {
+    &[data-tooltip-position$="-top"]{ --tooltip-position-area: left top; }
+    &[data-tooltip-position$="-bottom"]{ --tooltip-position-area: left bottom; }
+  }
+  &[data-tooltip-position^="right-"] {
+    &[data-tooltip-position$="-top"]{ --tooltip-position-area: right top; }
+    &[data-tooltip-position$="-bottom"]{ --tooltip-position-area: right bottom; }
+  }
+  
+  anchor-scope: --tooltip-anchor;
   cursor: help;
   border-bottom: var(--tooltip-bg-color) dotted 1px;
 
   &:hover {
-    anchor-name: --tooltip-anhor;
+    anchor-name: --tooltip-anchor;
 
     &::after {
       content: attr(data-tooltip);
       position: fixed;
-      position-anchor: --tooltip-anhor;
+      position-anchor: --tooltip-anchor;
       position-area: var(--tooltip-position-area);
+      position-try-fallbacks: flip-block, flip-inline;
       padding: var(--s-spacing) var(--spacing);
 
       corner-shape: squircle;

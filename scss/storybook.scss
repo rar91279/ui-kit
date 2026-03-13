@@ -1,12 +1,44 @@
 @use "module/colors.css";
 
+@use "themes/alexandrite.css";
+@use "themes/amethyst-orchid.css";
+@use "themes/brandied-melon.css";
+@use "themes/bronze-brown.css";
+@use "themes/bronze-mist.css";
+@use "themes/burnished-lilac.css";
+@use "themes/burnt-sienna.css";
+@use "themes/caramel.css";
+@use "themes/chili-oil.css";
+@use "themes/damson.css";
+@use "themes/desert-sun.css";
+@use "themes/dusty-rose.css";
+@use "themes/dutch-canal.css";
+@use "themes/fanfare.css";
+@use "themes/fig.css";
+@use "themes/hot-chocolate.css";
+@use "themes/lava-falls.css";
+@use "themes/lavender-blue.css";
+@use "themes/lemon-grass.css";
+@use "themes/lyons-blue.css";
+@use "themes/mandarin-orange.css";
+@use "themes/muskmelon.css";
+@use "themes/pale-banana.css";
+@use "themes/poppy-red.css";
+@use "themes/primrose-pink.css";
+@use "themes/salted-lime.css";
+@use "themes/shale-green.css";
+@use "themes/tea-rose.css";
+@use "themes/teaberry.css";
+@use "themes/tickled-pink.css";
+@use "themes/winterberry.css";
+
 // Storybook preview blocks inheritance
 .docs-story,
 .sb-story,
 .sb-main-padded,
 .sb-show-main,
 .sbdocs,
-.sbdocs-wrapper,
+.sbdocs-wrapper.sbdocs-wrapper,
 .sbdocs-content,
 .sbdocs-preview,
 .sb-unstyled,
@@ -35,8 +67,8 @@
 .docblock-source,
 .docblock-source pre,
 .docblock-source code {
-  background-color: var(--body-bg) !important;
-  color: var(--body-color) !important;
+  background-color: var(--body-bg);
+  color: var(--body-color);
 }
 
 // Special overrides for Typeset and ColorPalette blocks to handle labels/etc.
@@ -46,6 +78,11 @@
   .docblock-argstable,
   .docblock-source {
     color: inherit;
-    background: transparent !important;
+    background: transparent;
   }
+}
+
+button {
+  span { color: inherit !important; background-color: inherit !important;  }
+
 }

@@ -111,32 +111,40 @@ body {
   --body-bg: var(--base-50);
   --body-color: var(--base-800);
 
-  --button-background-color: var(--base-400);
-  --button-background-hover: oklch(from var(--button-background-color) calc(l + 0.05) c h);
-  --button-text-color: var(--base-50);
+  --button-background-color: var(--base-100);
+  --button-background-hover: var(--base-200);
+  --button-background-active: var(--base-300);
+  --button-text-color: var(--base-800);
+  --button-ghost-text-color: var(--base-500);
 }
 
 body.dark {
   --body-bg: var(--base-800);
-  --text-color: var(--base-50);
+  --body-color: var(--base-50);
 
-  --button-background-color: var(--base-50);
-  --button-background-hover: oklch(from var(--button-background-color) calc(l - 0.05) c h);
-  --button-text-color: var(--base-900);
+  --button-background-color: var(--base-800);
+  --button-background-hover: var(--base-700);
+  --button-background-active: var(--base-600);
+  --button-text-color: var(--base-50);
+  --button-ghost-text-color: var(--base-500);
 }
 
-body {
-  background-color: var(--body-bg);
-  color: var(--text-color);
-}
 
 @media (prefers-color-scheme: dark) {
   body:not(.light) {
-    --body-bg: var(--base-800);
-    --text-color: var(--base-50);
+    --body-bg: var(--base-900);
+    --body-color: var(--base-100);
 
-    --button-background-color: var(--base-50);
-    --button-background-hover: oklch(from var(--button-background-color) calc(l - 0.05) c h);
-    --button-text-color: var(--base-800);
+    --button-background-color: var(--base-800);
+    --button-background-hover: var(--base-700);
+    --button-background-active: var(--base-600);
+    --button-text-color: var(--base-100);
+    --button-ghost-text-color: var(--base-500);
   }
+}
+
+
+body {
+  background-color: var(--body-bg);
+  color: var(--body-color);
 }

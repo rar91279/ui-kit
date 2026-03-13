@@ -7,6 +7,16 @@ import * as ButtonStories from './Button.stories';
 
 Buttons are used to trigger actions.
 
+## Usage Guidelines
+
+- **Standard Buttons**: Default style for general actions. They use a subtle background to avoid overwhelming the interface.
+- **Primary Buttons**: Use for the main call-to-action on a page. They provide a clear label and strong visual weight.
+- **Secondary (Outlined) Buttons**: Use for secondary or supportive actions. They have less visual weight than primary or standard buttons but remain interactive.
+- **Ghost Buttons**: Best for low-priority actions, toolbars, or in-line actions where minimal visual noise is desired. They appear as text and fill with a subtle background on hover. Standard shapes only.
+- **Semantic Buttons**: Use `info`, `warning`, `error`, and `success` variants for actions that carry specific semantic meaning (e.g., destructive actions, confirmations, or system alerts).
+- **Square Buttons**: Best suited for toolbars, sidebars, or compact interfaces where space is limited and icons provide enough context.
+- **Circle Buttons**: Ideal for floating action buttons (FABs) or highly prominent single-icon actions like "Close" or "Add" in a specific context.
+
 ## Usage
 
 Buttons are standard HTML `<button>` elements.
@@ -15,15 +25,69 @@ Buttons are standard HTML `<button>` elements.
 <button>Click me</button>
 ```
 
-### Default Example
+## Sizes and Shapes
 
-<Canvas of={ButtonStories.Default} />
+Buttons come in three sizes (Small, Default, Large) and three shapes (Standard, Square, Circle). Square and Circle shapes are intended for icon-only buttons.
 
-### Icon Button
+<Canvas of={ButtonStories.SizesAndShapes} />
 
-To create an icon button, add the `icon` class to the button.
+## States
 
-<Canvas of={ButtonStories.IconButton} />
+Standard size button with all interactive states.
+
+<Canvas of={ButtonStories.DefaultStates} />
+
+## Primary
+
+The `.primary` class creates a high-visibility button for main actions.
+
+<Canvas of={ButtonStories.PrimaryStates} />
+
+## Secondary (Outlined)
+
+The `.secondary` class creates an outlined button that fills on hover.
+
+<Canvas of={ButtonStories.SecondaryStates} />
+
+## Ghost
+
+The `.ghost` class creates a text-only button that fills with background on hover. Standard shapes only.
+
+<Canvas of={ButtonStories.GhostStates} />
+
+## Semantic Variants
+
+Use `.info`, `.warning`, `.error`, and `.success` classes for semantic buttons.
+
+### Info
+
+<Canvas of={ButtonStories.InfoStates} />
+
+### Warning
+
+<Canvas of={ButtonStories.WarningStates} />
+
+### Error
+
+<Canvas of={ButtonStories.ErrorStates} />
+
+### Success
+
+<Canvas of={ButtonStories.SuccessStates} />
+
+## Features
+
+### Button with Icon and Label
+
+Buttons can also contain both an icon and a text label.
+
+<Canvas of={ButtonStories.WithIcon} />
+
+### All Icon Variants
+
+The following examples show different icon button variants, including disabled states.
+
+<Canvas of={ButtonStories.Icons} />
 
 ### Button with Tooltip
 
@@ -31,21 +95,33 @@ Buttons can also have tooltips by using the `data-tooltip` attribute.
 
 <Canvas of={ButtonStories.WithTooltip} />
 
-### Interactive States
+## Customization
 
-The following examples show the different interactive states of the button: Hover, Focus, Active, and Disabled.
+The button's appearance is controlled by the following CSS variables defined in `scss/module/buttons.scss`:
 
-<Canvas of={ButtonStories.AllStates} />
+### Spacing & Dimensions
 
-## Properties
+- `--vertical-padding`: Sets the vertical padding of the button. Adjusted by `.small` and `.large` classes.
+- `--horizontal-padding`: Sets the horizontal padding. Defaults to `2.5 * --vertical-padding`. Overridden for `.square` and `.circle` buttons.
+- `--button-border-radius`: Controls the corner rounding. Standard buttons use a `squircle` corner shape.
 
-The button's appearance is controlled by the following CSS variables in `scss/module/colors.css`:
+### Colors
 
-- `--button-background-color`: The background color of the button.
-- `--button-background-hover`: The background color when hovering over the button.
-- `--button-text-color`: The text color of the button.
+These variables are primarily set in `scss/module/colors.css` but can be overridden at the component level (e.g., by semantic variants):
 
-These variables have different values for light and dark modes.
+- `--button-background-color`: The primary background color.
+- `--button-background-hover`: The background color used during hover and focus states.
+- `--button-background-active`: The background color used during the active (pressed) state.
+- `--button-text-color`: The color of the button text and icons.
+- `--button-ghost-text-color`: The text color for `.ghost` and `.secondary` buttons when in their default state.
+
+## Implementation Details
+
+The button system is built using a two-tier approach:
+1. **Variable Configuration**: Variables are scoped within a `button` block using attribute and class selectors to determine dimensions, shapes, and color palettes.
+2. **Base Styling**: A secondary `button` block applies these variables to standard CSS properties, ensuring a consistent look and feel across all variants.
+
+All interactive states (Hover, Focus, Active, Disabled) are handled through CSS pseudo-classes and synchronized across all shapes and color variants.
 
 ## Controls
 

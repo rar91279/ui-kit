@@ -1,5 +1,5 @@
 :root {
-  --spacing: 8px;
+  --spacing: 0.425rem;
   --xs-spacing: calc(var(--spacing) * 0.25);
   --s-spacing: calc(var(--spacing) * 0.5);
   --l-spacing: calc(var(--spacing) * 2);
