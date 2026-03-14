@@ -1,4 +1,3 @@
-@layer theme {
 body.dutch-canal {
   --base: var(--dutch-canal);
   --warning: var(--acacia);
@@ -6,6 +5,3 @@ body.dutch-canal {
   --info: var(--marina);
   --error: var(--amaranth);
 }
-
-}
-

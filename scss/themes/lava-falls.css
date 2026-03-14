@@ -1,4 +1,3 @@
-@layer theme {
 body.lava-falls {
   --base: var(--lava-falls);
   --warning: var(--acacia);
@@ -6,6 +5,3 @@ body.lava-falls {
   --info: var(--marina);
   --error: var(--amaranth);
 }
-
-}
-

@@ -1,4 +1,3 @@
-@layer theme {
 body.caramel {
   --base: var(--caramel);
   --warning: var(--acacia);
@@ -6,6 +5,3 @@ body.caramel {
   --info: var(--marina);
   --error: var(--amaranth);
 }
-
-}
-

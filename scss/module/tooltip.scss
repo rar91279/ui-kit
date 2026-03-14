@@ -1,15 +1,6 @@
-/**
- * @module tooltip.scss
- * Provides styles for tooltips using the modern CSS Anchor Positioning API.
- */
 @use "../mixins/fonts";
 
-@layer components {
-  /**
-   * Tooltip Configuration
-   * Defines default colors and positioning for tooltips across different themes.
-   */
-  body {
+body {
   --tooltip-bg-color: var(--base-500);
   --tooltip-color: var(--base-50);
   --tooltip-position-area: top;
@@ -29,10 +20,6 @@ body.dark {
   }
 }
 
-/**
- * Tooltip Positioning Selectors
- * Maps data-tooltip-position attributes to CSS position-area values.
- */
 [data-tooltip] {
   &[data-tooltip-position="top"] { --tooltip-position-area: top; }
   &[data-tooltip-position="bottom"] { --tooltip-position-area: bottom; }
@@ -63,11 +50,7 @@ body.dark {
   &:hover {
     anchor-name: --tooltip-anchor;
 
-      /**
-       * Tooltip Bubble
-       * The visual element of the tooltip, anchored to the parent element.
-       */
-      &::after {
+    &::after {
       content: attr(data-tooltip);
       position: fixed;
       position-anchor: --tooltip-anchor;
@@ -86,5 +69,4 @@ body.dark {
       @include fonts.small-font;
     }
   }
-}
 }

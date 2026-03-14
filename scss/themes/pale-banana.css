@@ -1,4 +1,3 @@
-@layer theme {
 body.pale-banana {
   --base: var(--pale-banana);
   --warning: var(--acacia);
@@ -6,6 +5,3 @@ body.pale-banana {
   --info: var(--marina);
   --error: var(--amaranth);
 }
-
-}
-

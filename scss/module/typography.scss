@@ -1,11 +1,5 @@
-/**
- * @module typography.scss
- * Defines the core typography tokens and global text styles.
- * Participates in the 'base' layer for global resets and tokens.
- */
 @use "../mixins/fonts";
 
-@layer base {
 :root {
   --font-sans: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
   --font-serif: Georgia, Cambria, "Times New Roman", Times, serif;
@@ -19,6 +13,4 @@
 
 body {
   @include fonts.font($size: 14px, $family: var(--font-family-base));
-}
-
 }

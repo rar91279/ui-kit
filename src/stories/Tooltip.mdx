@@ -9,9 +9,8 @@ Tooltips are small overlays that provide extra information when hovering over an
 
 ## Architecture
 
-The tooltip component resides in the `components` CSS Cascade Layer. It leverages the modern **CSS Anchor Positioning API** to position the tooltip relative to its anchor element.
+The tooltip component resides in `scss/module/tooltip.scss`. It leverages the modern **CSS Anchor Positioning API** to position the tooltip relative to its anchor element.
 
-- **Layer**: `@layer components`
 - **Selector**: `[data-tooltip]`
 - **Pseudo-element**: `::after` (the tooltip bubble)
 

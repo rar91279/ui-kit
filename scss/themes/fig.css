@@ -1,4 +1,3 @@
-@layer theme {
 body.fig {
   --base: var(--fig);
   --warning: var(--acacia);
@@ -6,6 +5,3 @@ body.fig {
   --info: var(--marina);
   --error: var(--amaranth);
 }
-
-}
-

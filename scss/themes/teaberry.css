@@ -1,4 +1,3 @@
-@layer theme {
 body.teaberry {
   --base: var(--teaberry);
   --warning: var(--acacia);
@@ -6,6 +5,3 @@ body.teaberry {
   --info: var(--marina);
   --error: var(--amaranth);
 }
-
-}
-

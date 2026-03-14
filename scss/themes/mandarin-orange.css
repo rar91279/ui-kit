@@ -1,4 +1,3 @@
-@layer theme {
 body.mandarin-orange {
   --base: var(--mandarin-orange);
   --warning: var(--acacia);
@@ -6,6 +5,3 @@ body.mandarin-orange {
   --info: var(--marina);
   --error: var(--amaranth);
 }
-
-}
-

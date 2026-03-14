@@ -1,4 +1,3 @@
-@layer theme {
 body.poppy-red {
   --base: var(--poppy-red);
   --warning: var(--acacia);
@@ -6,6 +5,3 @@ body.poppy-red {
   --info: var(--marina);
   --error: var(--amaranth);
 }
-
-}
-

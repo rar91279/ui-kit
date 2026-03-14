@@ -1,4 +1,3 @@
-@layer theme {
 body.muskmelon {
   --base: var(--muskmelon);
   --warning: var(--acacia);
@@ -6,6 +5,3 @@ body.muskmelon {
   --info: var(--marina);
   --error: var(--amaranth);
 }
-
-}
-

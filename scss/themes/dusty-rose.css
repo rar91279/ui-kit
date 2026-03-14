@@ -1,4 +1,3 @@
-@layer theme {
 body.dusty-rose {
   --base: var(--dusty-rose);
   --warning: var(--acacia);
@@ -6,6 +5,3 @@ body.dusty-rose {
   --info: var(--marina);
   --error: var(--amaranth);
 }
-
-}
-

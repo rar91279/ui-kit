@@ -8,14 +8,7 @@ This page demonstrates the dynamic color palette generated from a base color.
 
 ## Architecture
 
-The style system uses **CSS Cascade Layers (`@layer`)** to manage specificity:
-1. **base**: Global resets and base styles.
-2. **tokens**: Core design tokens (colors and spacings).
-3. **theme**: Theme-specific variable overrides.
-4. **components**: Component-level styling.
-5. **utilities**: High-specificity utility classes.
-
-Colors are defined in `scss/module/colors.css` within the `tokens` layer, while theme overrides in `scss/themes/*.css` occupy the `theme` layer. For a detailed breakdown, see the **[Architecture Documentation](./?path=/docs/theme-architecture--docs)**.
+Colors are defined in `scss/module/colors.css`. The style system follows a modular design for color tokens and theme overrides. For a detailed breakdown of the project's structure, see the **[Architecture Documentation](./?path=/docs/theme-architecture--docs)**.
 
 ## OKLCH Color Model
 

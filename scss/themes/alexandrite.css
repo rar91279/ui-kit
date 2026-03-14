@@ -1,4 +1,3 @@
-@layer theme {
 body.alexandrite {
   --base: var(--alexandrite);
   --warning: var(--acacia);
@@ -6,6 +5,3 @@ body.alexandrite {
   --info: var(--marina);
   --error: var(--amaranth);
 }
-
-}
-

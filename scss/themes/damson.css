@@ -1,4 +1,3 @@
-@layer theme {
 body.damson {
   --base: var(--damson);
   --warning: var(--acacia);
@@ -6,6 +5,3 @@ body.damson {
   --info: var(--marina);
   --error: var(--amaranth);
 }
-
-}
-

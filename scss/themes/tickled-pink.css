@@ -1,4 +1,3 @@
-@layer theme {
 body.tickled-pink {
   --base: var(--tickled-pink);
   --warning: var(--acacia);
@@ -6,6 +5,3 @@ body.tickled-pink {
   --info: var(--marina);
   --error: var(--amaranth);
 }
-
-}
-

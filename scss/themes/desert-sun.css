@@ -1,4 +1,3 @@
-@layer theme {
 body.desert-sun {
   --base: var(--desert-sun);
   --warning: var(--acacia);
@@ -6,6 +5,3 @@ body.desert-sun {
   --info: var(--marina);
   --error: var(--amaranth);
 }
-
-}
-

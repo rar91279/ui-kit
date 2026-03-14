@@ -1,22 +1,4 @@
-/**
- * @module colors.css
- * Defines the core color palette and theme-specific color variables.
- * 
- * This file establishes the global CSS Cascade Layer order:
- * 1. base: Fundamental styles and resets.
- * 2. tokens: Design tokens like colors and spacings.
- * 3. theme: Theme-specific variable overrides.
- * 4. components: Component-level styles (e.g., buttons, tooltips).
- * 5. utilities: Utility classes for quick overrides.
- */
-@layer base, tokens, theme, components, utilities;
-
-/**
- * Global color tokens.
- * Defines the raw OKLCH color values for all named colors in the system.
- */
-@layer tokens {
-  :root {
+:root {
   --burnished-lilac: oklch(76.22% 0.046 324.7);
   --teaberry: oklch(62.43% 0.165 352.1);
   --pale-banana: oklch(90.15% 0.113 95.8);
@@ -58,10 +40,7 @@
 
 }
 
-/**
- * Theme-agnostic and base theme color definitions.
- * Derives semantic and base palettes from the primary color variables.
- */
+/* Theme colors */
 body {
   --base: var(--lions-blue);
   --warning: var(--acacia);
@@ -139,10 +118,6 @@ body {
   --button-ghost-text-color: var(--base-500);
 }
 
-/**
- * Dark theme overrides.
- * Replaces background and text colors for dark mode context.
- */
 body.dark {
   --body-bg: var(--base-800);
   --body-color: var(--base-50);
@@ -155,11 +130,6 @@ body.dark {
 }
 
 
-/**
- * System-level dark mode support.
- * Automatically applies dark theme variables based on user preference
- * unless explicitly overridden by the .light class.
- */
 @media (prefers-color-scheme: dark) {
   body:not(.light) {
     --body-bg: var(--base-900);
@@ -174,8 +144,7 @@ body.dark {
 }
 
 
-  body {
-    background-color: var(--body-bg);
-    color: var(--body-color);
-  }
+body {
+  background-color: var(--body-bg);
+  color: var(--body-color);
 }

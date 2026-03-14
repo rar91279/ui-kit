@@ -1,4 +1,3 @@
-@layer theme {
 body.lemon-grass {
   --base: var(--lemon-grass);
   --warning: var(--acacia);
@@ -6,6 +5,3 @@ body.lemon-grass {
   --info: var(--marina);
   --error: var(--amaranth);
 }
-
-}
-

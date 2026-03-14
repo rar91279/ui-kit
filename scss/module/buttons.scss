@@ -3,170 +3,167 @@
  * Provides styles for button elements including variants, shapes, and sizes.
  */
 
-@layer components {
-  button {
-    /* Default Dimensions & Spacing */
-    --vertical-padding: var(--spacing);
-    --horizontal-padding: calc(2.5 * var(--vertical-padding));
+button {
+  /* Default Dimensions & Spacing */
+  --vertical-padding: var(--spacing);
+  --horizontal-padding: calc(2.5 * var(--vertical-padding));
+  --button-border-radius: var(--spacing);
+
+  /* Size Variants */
+  &.small {
+    --vertical-padding: var(--s-spacing);
+    --button-border-radius: var(--s-spacing);
+  }
+  &.large {
+    --vertical-padding: var(--l-spacing);
     --button-border-radius: var(--spacing);
+  }
 
-    /* Size Variants */
-    &.small {
-      --vertical-padding: var(--s-spacing);
-      --button-border-radius: var(--s-spacing);
-    }
+  /* Shape Variants */
+  &.square{
+    --horizontal-padding: var(--vertical-padding);
+    aspect-ratio: 1 / 1;
+  }
 
-    &.large {
-      --vertical-padding: var(--l-spacing);
-      --button-border-radius: var(--spacing);
-    }
+  &.circle {
+    --horizontal-padding: var(--vertical-padding);
+    border-radius: 999px;
+    aspect-ratio: 1 / 1;
+    corner-shape: round;
+  }
 
-    /* Shape Variants */
-    &.square {
-      --horizontal-padding: var(--vertical-padding);
-      aspect-ratio: 1 / 1;
-    }
+  /* Semantic Color Overrides */
+  &.primary {
+    --button-background-color: var(--base-500);
+    --button-text-color: var(--base-50);
+    --button-ghost-text-color: var(--base-500);
+    --button-background-hover: var(--base-400);
+    --button-background-active: var(--base-600);
+  }
 
-    &.circle {
-      --horizontal-padding: var(--vertical-padding);
-      border-radius: 999px;
-      aspect-ratio: 1 / 1;
-      corner-shape: round;
-    }
+  &.info {
+    --button-background-color: var(--info-500);
+    --button-text-color: var(--info-50);
+    --button-ghost-text-color: var(--info-500);
+    --button-background-hover: var(--info-400);
+    --button-background-active: var(--info-600);
+  }
 
-    /* Semantic Color Overrides */
-    &.primary {
-      --button-background-color: var(--base-500);
-      --button-text-color: var(--base-50);
-      --button-ghost-text-color: var(--base-500);
-      --button-background-hover: var(--base-400);
-      --button-background-active: var(--base-600);
-    }
+  &.warning {
+    --button-background-color: var(--warning-500);
+    --button-text-color: var(--warning-50);
+    --button-ghost-text-color: var(--warning-500);
+    --button-background-hover: var(--warning-400);
+    --button-background-active: var(--warning-600);
+  }
 
-    &.info {
-      --button-background-color: var(--info-500);
-      --button-text-color: var(--info-50);
-      --button-ghost-text-color: var(--info-500);
-      --button-background-hover: var(--info-400);
-      --button-background-active: var(--info-600);
-    }
+  &.error {
+    --button-background-color: var(--error-500);
+    --button-text-color: var(--error-50);
+    --button-ghost-text-color: var(--error-500);
+    --button-background-hover: var(--error-400);
+    --button-background-active: var(--error-600);
+  }
 
-    &.warning {
-      --button-background-color: var(--warning-500);
-      --button-text-color: var(--warning-50);
-      --button-ghost-text-color: var(--warning-500);
-      --button-background-hover: var(--warning-400);
-      --button-background-active: var(--warning-600);
-    }
+  &.success {
+    --button-background-color: var(--success-500);
+    --button-text-color: var(--success-50);
+    --button-ghost-text-color: var(--success-500);
+    --button-background-hover: var(--success-400);
+    --button-background-active: var(--success-600);
+  }
+}
 
-    &.error {
-      --button-background-color: var(--error-500);
-      --button-text-color: var(--error-50);
-      --button-ghost-text-color: var(--error-500);
-      --button-background-hover: var(--error-400);
-      --button-background-active: var(--error-600);
-    }
+/**
+ * Base button style and interactive behaviors.
+ */
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-spacing);
 
-    &.success {
-      --button-background-color: var(--success-500);
-      --button-text-color: var(--success-50);
-      --button-ghost-text-color: var(--success-500);
-      --button-background-hover: var(--success-400);
-      --button-background-active: var(--success-600);
-    }
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
 
-    /**
-     * Base button style and interactive behaviors.
-     */
-    button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: var(--s-spacing);
+  border: 1px solid var(--button-background-color);
+  border-radius: var(--button-border-radius);
+  corner-shape: squircle;
 
-      font-family: inherit;
-      font-size: 14px;
-      font-weight: 600;
+  padding: var(--vertical-padding) var(--horizontal-padding);
+  cursor: pointer;
 
-      border: 1px solid var(--button-background-color);
-      border-radius: var(--button-border-radius);
-      corner-shape: squircle;
+  background-color: var(--button-background-color);
+  color: var(--button-text-color);
+  transition: background-color 0.2s, transform 0.1s, border-color 0.2s, outline-color 0.2s;
+  will-change: background-color, transform, border-color, outline-color;
 
-      padding: var(--vertical-padding) var(--horizontal-padding);
-      cursor: pointer;
+  /* Secondary (Outlined) Variant */
+  &.secondary {
+    background-color: transparent;
+    color: var(--button-ghost-text-color);
+    border-color: var(--button-background-color);
 
-      background-color: var(--button-background-color);
+    &:hover, &.pseudo-hover {
+      background-color: var(--button-background-hover);
       color: var(--button-text-color);
-      transition: background-color 0.2s, transform 0.1s, border-color 0.2s, outline-color 0.2s;
-      will-change: background-color, transform, border-color, outline-color;
-
-      /* Secondary (Outlined) Variant */
-      &.secondary {
-        background-color: transparent;
-        color: var(--button-ghost-text-color);
-        border-color: var(--button-background-color);
-
-        &:hover, &.pseudo-hover {
-          background-color: var(--button-background-hover);
-          color: var(--button-text-color);
-        }
-
-        &:focus, &.pseudo-focus {
-          outline-color: var(--button-background-color);
-        }
-
-        &:active, &.pseudo-active {
-          background-color: var(--button-background-active);
-          border-color: var(--button-background-active);
-          color: var(--button-text-color);
-        }
-      }
-
-      /* Ghost (Text-only) Variant */
-      &.ghost {
-        background-color: transparent;
-        border-color: transparent;
-        color: var(--button-ghost-text-color);
-
-        &:hover, &.pseudo-hover {
-          background-color: var(--button-background-hover);
-          color: var(--button-text-color);
-        }
-
-        &:focus, &.pseudo-focus {
-          outline-color: var(--button-background-color);
-        }
-
-        &:active, &.pseudo-active {
-          background-color: var(--button-background-active);
-          color: var(--button-text-color);
-          transform: translateY(1px);
-        }
-      }
-
-      /* Interactive States */
-      &:focus, &.pseudo-focus {
-        outline-color: var(--button-background-hover);
-        outline-style: revert-layer;
-      }
-
-      &:hover, &.pseudo-hover {
-        background-color: var(--button-background-hover);
-      }
-
-      &:active, &.pseudo-active {
-        transform: translateY(1px);
-        background-color: var(--button-background-active);
-        outline-color: transparent;
-      }
-
-      /* Disabled State */
-      &:disabled {
-        opacity: 0.5;
-        cursor: not-allowed;
-        filter: grayscale(1);
-        transform: none;
-      }
     }
+
+    &:focus, &.pseudo-focus {
+      outline-color: var(--button-background-color);
+    }
+
+    &:active, &.pseudo-active {
+      background-color: var(--button-background-active);
+      border-color: var(--button-background-active);
+      color: var(--button-text-color);
+    }
+  }
+
+  /* Ghost (Text-only) Variant */
+  &.ghost {
+    background-color: transparent;
+    border-color: transparent;
+    color: var(--button-ghost-text-color);
+
+    &:hover, &.pseudo-hover {
+      background-color: var(--button-background-hover);
+      color: var(--button-text-color);
+    }
+
+    &:focus, &.pseudo-focus {
+      outline-color: var(--button-background-color);
+    }
+
+    &:active, &.pseudo-active {
+      background-color: var(--button-background-active);
+      color: var(--button-text-color);
+      transform: translateY(1px);
+    }
+  }
+
+  /* Interactive States */
+  &:focus, &.pseudo-focus {
+    outline-color: var(--button-background-hover);
+    outline-style: revert-layer;
+  }
+
+  &:hover, &.pseudo-hover {
+    background-color: var(--button-background-hover);
+  }
+
+  &:active, &.pseudo-active {
+    transform: translateY(1px);
+    background-color: var(--button-background-active);
+    outline-color: transparent;
+  }
+
+  /* Disabled State */
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    filter: grayscale(1);
+    transform: none;
   }
 }

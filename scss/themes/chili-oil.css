@@ -1,4 +1,3 @@
-@layer theme {
 body.chili-oil {
   --base: var(--chili-oil);
   --warning: var(--acacia);
@@ -6,6 +5,3 @@ body.chili-oil {
   --info: var(--marina);
   --error: var(--amaranth);
 }
-
-}
-

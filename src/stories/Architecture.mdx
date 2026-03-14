@@ -2,50 +2,35 @@ import { Meta } from '@storybook/addon-docs/blocks';
 
 <Meta title="Theme/Architecture" />
 
-# Architecture: CSS Cascade Layers
+# Architecture: Project Structure
 
-The design system uses modern **CSS Cascade Layers (`@layer`)** to manage specificity, prevent style collisions, and provide a clear hierarchy for customization.
+This project follows a modular architecture for managing styles, themes, and design tokens.
 
-## Global Layer Order
+## Style Modules
 
-The layer order is explicitly defined in `scss/module/colors.css` at the entry point of the style system:
+The design system is organized into several key SCSS/CSS modules located in `scss/module/`:
 
-```css
-@layer base, tokens, theme, components, utilities;
-```
+- **`colors.css`**: Defines the core color palette using OKLCH and semantic color variables.
+- **`spacings.css`**: Contains base spacing tokens and layout variables.
+- **`typography.scss`**: Manages global font settings and typography defaults.
+- **`buttons.scss`**: Provides structural styles and variants for button components.
+- **`tooltip.scss`**: Implements tooltip positioning and appearance.
 
-This order defines that styles in later layers (e.g., `components`) override styles in earlier layers (e.g., `tokens`), regardless of the selector's specificity. **Unlayered styles always have the highest specificity.**
+## Theme System
 
-## Layer Definitions
+Themes are isolated into separate CSS files within `scss/themes/`. Each theme (e.g., `alexandrite.css`, `lava-falls.css`) defines its own set of color variables scoped to a specific body class.
 
-### 1. `base`
-Contains fundamental resets, typography defaults, and base spacing tokens.
-- **Role**: Establish the baseline for all elements.
-- **Files**: `spacings.css`, `typography.scss`.
+### How it works:
+1.  **Tokens**: Global color tokens are defined in `colors.css`.
+2.  **Overrides**: Individual theme files override these tokens by scoping variables to `body.theme-name`.
+3.  **Application**: Storybook and the main application apply these classes to the `body` element to switch themes dynamically.
 
-### 2. `tokens`
-Contains core design tokens defined as CSS variables.
-- **Role**: Define the raw "ingredients" of the design system (colors, scales).
-- **Files**: `colors.css`.
+## Customization
 
-### 3. `theme`
-Dedicated to theme-specific overrides. Each theme (e.g., `alexandrite.css`, `lava-falls.css`) wraps its variables in this layer.
-- **Role**: Override tokens for specific contexts or themes.
-- **Files**: `scss/themes/*.css`.
-
-### 4. `components`
-Contains the structural styles for UI components like Buttons and Tooltips.
-- **Role**: Define the appearance and behavior of specific components.
-- **Files**: `buttons.scss`, `tooltip.scss`.
-
-### 5. `utilities`
-Reserved for high-specificity utility classes that need to override any component or base style.
-- **Role**: Provide surgical style overrides.
+Developers can customize the appearance of components by overriding the CSS variables defined in the respective modules. Since variables are scoped to the `body` or specific component classes, custom styles can be easily applied by providing higher specificity or loading custom theme files.
 
 ---
 
-## Why Layers?
+## Design Tokens
 
-1.  **Specificity Control**: No more "specificity wars." A simple selector in the `components` layer will correctly override a highly specific selector in the `base` layer.
-2.  **Customization**: Developers can easily override component styles by writing unlayered CSS or using utility classes.
-3.  **Hierarchy**: Provides a predictable model for where styles should live and how they interact.
+For detailed information on how colors and spacings are derived, refer to the [Colors](?path=/docs/theme-colors--docs) and [Typography](?path=/docs/theme-typography--docs) documentation.

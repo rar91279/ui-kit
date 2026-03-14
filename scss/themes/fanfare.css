@@ -1,4 +1,3 @@
-@layer theme {
 body.fanfare {
   --base: var(--fanfare);
   --warning: var(--acacia);
@@ -6,6 +5,3 @@ body.fanfare {
   --info: var(--marina);
   --error: var(--amaranth);
 }
-
-}
-

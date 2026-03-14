@@ -1,4 +1,3 @@
-@layer theme {
 body.lavender-blue {
   --base: var(--lavender-blue);
   --warning: var(--acacia);
@@ -6,6 +5,3 @@ body.lavender-blue {
   --info: var(--marina);
   --error: var(--amaranth);
 }
-
-}
-

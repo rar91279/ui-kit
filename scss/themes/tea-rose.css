@@ -1,4 +1,3 @@
-@layer theme {
 body.tea-rose {
   --base: var(--tea-rose);
   --warning: var(--acacia);
@@ -6,6 +5,3 @@ body.tea-rose {
   --info: var(--marina);
   --error: var(--amaranth);
 }
-
-}
-

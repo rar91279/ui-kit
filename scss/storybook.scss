@@ -33,11 +33,14 @@
 @use "themes/winterberry.css";
 
 // Storybook preview blocks inheritance
+.sbdocs {
+  background-color: var(--body-bg);
+  color: var(--body-color);
+}
+
 .docs-story,
 .sb-story,
 .sb-main-padded,
-.sb-show-main,
-.sbdocs,
 .sbdocs-wrapper.sbdocs-wrapper,
 .sbdocs-content,
 .sbdocs-preview,
@@ -67,8 +70,8 @@
 .docblock-source,
 .docblock-source pre,
 .docblock-source code {
-  background-color: var(--body-bg);
-  color: var(--body-color);
+  color: inherit;
+  background-color: transparent;
 }
 
 // Special overrides for Typeset and ColorPalette blocks to handle labels/etc.
@@ -83,6 +86,5 @@
 }
 
 button {
-  span { color: inherit !important; background-color: inherit !important;  }
-
+  span { color: inherit !important; background-color: inherit !important; }
 }

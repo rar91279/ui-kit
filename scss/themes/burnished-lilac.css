@@ -1,4 +1,3 @@
-@layer theme {
 body.burnished-lilac {
   --base: var(--burnished-lilac);
   --warning: var(--acacia);
@@ -6,6 +5,3 @@ body.burnished-lilac {
   --info: var(--marina);
   --error: var(--amaranth);
 }
-
-}
-
