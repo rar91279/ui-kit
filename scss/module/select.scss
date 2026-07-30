@@ -1,0 +1,243 @@
+@use "../mixins/fonts";
+@use "../mixins/shapes";
+
+x-select {
+  display: block;
+  anchor-scope: --select-anchor;
+}
+
+.select-container {
+  display: inline-block;
+  position: relative;
+  width: 100%;
+}
+
+.select-trigger {
+  anchor-name: --select-anchor;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: var(--vertical-padding, var(--spacing)) var(--horizontal-padding, calc(1.5 * var(--spacing)));
+  background-color: var(--button-background-color);
+  color: var(--button-text-color);
+  border: 1px solid var(--button-background-color);
+  @include shapes.squircle;
+  cursor: pointer;
+  @include fonts.font($weight: 600);
+  transition: background-color var(--transition-speed), 
+              border-color var(--transition-speed), 
+              transform var(--transition-speed);
+  
+  &::after {
+    content: "";
+    width: 0.5rem;
+    height: 0.5rem;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(45deg);
+    margin-left: var(--spacing);
+    margin-bottom: 2px;
+    transition: transform var(--transition-speed) var(--transition-timing);
+  }
+
+  &[popovertarget]:has(+ .select-popover:popover-open) {
+    background-color: var(--button-background-hover);
+    border-color: var(--button-background-hover);
+    
+    &::after {
+      transform: rotate(225deg);
+      margin-bottom: -2px;
+    }
+  }
+
+  &:hover {
+    background-color: var(--button-background-hover);
+    border-color: var(--button-background-hover);
+  }
+  
+  &:active {
+    transform: translateY(1px);
+  }
+}
+
+.select-popover {
+  --select-accent: var(--base-500);
+  --on-select-accent: var(--on-base-500);
+  
+  &.info { 
+    --select-accent: var(--info-500); 
+    --on-select-accent: var(--on-info-500);
+  }
+  &.success { 
+    --select-accent: var(--success-500); 
+    --on-select-accent: var(--on-success-500);
+  }
+  &.warning { 
+    --select-accent: var(--warning-500); 
+    --on-select-accent: var(--on-warning-500);
+  }
+  &.error { 
+    --select-accent: var(--error-500); 
+    --on-select-accent: var(--on-error-500);
+  }
+
+  position: fixed;
+  position-anchor: --select-anchor;
+  position-area: bottom span-x;
+  position-try-fallbacks: flip-block;
+  margin-top: var(--s-spacing);
+  
+  width: anchor-size(width);
+  max-height: 300px;
+  overflow-y: auto;
+  box-sizing: border-box;
+  
+  background-color: var(--body-bg);
+  color: var(--body-color);
+  border: 1px solid var(--base-300);
+  @include shapes.squircle;
+  padding: var(--s-spacing);
+  box-shadow: 0 10px 25px oklch(from var(--base-900) l c h / 0.15);
+  
+  /* Popover default styles override */
+  inset: auto;
+  
+  /* Animation */
+  opacity: 0;
+  transform: translateY(-4px) scale(0.98);
+  transition: opacity var(--transition-speed) var(--transition-timing), 
+              transform var(--transition-speed) var(--transition-timing),
+              display var(--transition-speed) var(--transition-timing) allow-discrete, 
+              overlay var(--transition-speed) var(--transition-timing) allow-discrete;
+
+  &:popover-open {
+    display: flex;
+    flex-direction: column;
+    gap: 0; // Gap handled by children
+    
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    
+    @starting-style {
+      opacity: 0;
+      transform: translateY(-4px) scale(0.98);
+    }
+  }
+}
+
+.select-search {
+  padding: var(--s-spacing);
+  border-bottom: 1px solid var(--base-200);
+  margin-bottom: var(--xs-spacing);
+
+  input[type="search"] {
+    width: 100%;
+    padding: var(--s-spacing) var(--spacing);
+    border: 1px solid var(--base-300);
+    background-color: var(--base-100);
+    color: var(--body-color);
+    @include shapes.squircle($radius: var(--s-spacing));
+    @include fonts.font($size: 14px);
+    
+    &:focus {
+      outline: 2px solid var(--select-accent);
+      outline-offset: -1px;
+      border-color: var(--select-accent);
+    }
+  }
+}
+
+.select-options-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--xs-spacing);
+  padding: var(--xs-spacing);
+}
+
+.select-no-results {
+  padding: var(--spacing);
+  text-align: center;
+  color: var(--base-500);
+  @include fonts.small-font;
+}
+
+.select-option {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing);
+  padding: var(--s-spacing) var(--spacing);
+  @include shapes.squircle($radius: var(--s-spacing));
+  cursor: pointer;
+  transition: background-color var(--transition-speed), color var(--transition-speed);
+  @include fonts.font($size: 14px);
+
+  &:hover {
+    background-color: var(--base-200);
+    color: var(--on-base-200);
+  }
+
+  input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+    width: 1.2rem;
+    height: 1.2rem;
+    border: 1.5px solid currentColor;
+    border-radius: 4px;
+    position: relative;
+    transition: background-color var(--transition-speed), border-color var(--transition-speed);
+    
+    &::after {
+      content: "";
+      position: absolute;
+      display: none;
+      left: 6px;
+      top: 2px;
+      width: 4px;
+      height: 9px;
+      border: solid white;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+    }
+
+    &:checked {
+      background-color: var(--select-accent);
+      border-color: var(--select-accent);
+      
+      &::after {
+        display: block;
+        border-color: var(--on-select-accent);
+      }
+    }
+    
+    &:focus-visible {
+      outline: 2px solid var(--select-accent);
+      outline-offset: 2px;
+    }
+  }
+}
+
+/* Progressive enhancement fallback */
+select[multiple] {
+  width: 100%;
+  padding: var(--spacing);
+  border-radius: var(--spacing);
+  border: 1px solid var(--base-300);
+  background-color: var(--body-bg);
+  color: var(--body-color);
+  @include fonts.small-font;
+}
+
+/* Visibility management */
+[data-select-enhanced="true"] {
+  select[multiple] {
+    display: none;
+  }
+}
+
+x-select:not([data-select-enhanced="true"]) {
+  .select-trigger, .select-popover {
+    display: none;
+  }
+}

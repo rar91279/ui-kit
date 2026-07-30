@@ -1,0 +1,56 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as SelectStories from './Select.stories';
+
+<Meta of={SelectStories} />
+
+# Select
+
+A modern, accessible multiselect component that leverages cutting-edge CSS features while providing a robust fallback for older environments.
+
+## Features
+
+- **Progressive Enhancement**: Falls back to a standard `<select multiple>` if JavaScript is disabled or the component fails to initialize.
+- **Searchable**: Built-in filtering logic to easily find options in large lists.
+- **Tech-Forward**: Uses the native [Popover API](https://developer.mozilla.org/en-US/docs/Web/API/Popover_API) and [CSS Anchor Positioning](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Anchor_Positioning).
+- **Accessible**: Maintains standard HTML relationships and provides keyboard support via native elements.
+- **Consistent**: Follows the project's OKLCH color system and "soft-tech" squircle aesthetic.
+
+## Usage
+
+Wrap a standard `<select multiple>` with the `<x-select>` custom element.
+
+```html
+<x-select>
+  <select multiple class="primary">
+    <option value="apple">Apple</option>
+    <option value="banana">Banana</option>
+    <option value="cherry">Cherry</option>
+  </select>
+</x-select>
+```
+
+## Progressive Enhancement
+
+The component is designed to be "HTML-first". 
+
+1. **No JS**: The browser renders the standard `<select multiple>`. The custom UI is hidden via CSS.
+2. **JS Enabled**: The `<x-select>` Web Component initializes, hides the native select, and renders the custom trigger and popover.
+3. **Partial Support**: If Anchor Positioning is not supported, the popover will still open but might use default browser positioning (unless a polyfill or fallback positioning is added).
+
+## Examples
+
+### Default
+<Canvas of={SelectStories.Default} />
+
+### Many Options (Scrolling)
+<Canvas of={SelectStories.ManyOptions} />
+
+### Disabled
+<Canvas of={SelectStories.Disabled} />
+
+### Semantic Variants
+<Canvas of={SelectStories.SemanticVariants} />
+
+## API
+
+<Controls />

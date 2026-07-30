@@ -1,0 +1,119 @@
+:root {
+  --burnished-lilac: oklch(76.22% 0.046 324.7);
+  --teaberry: oklch(62.43% 0.165 352.1);
+  --pale-banana: oklch(90.15% 0.113 95.8);
+  --mandarin-orange: oklch(68.12% 0.198 45.3);
+  --amaranth: oklch(51.3% 0.23 17);
+  --tickled-pink: oklch(78.15% 0.142 350.2);
+  --amethyst-orchid: oklch(61.22% 0.154 305.4);
+  --caramel: oklch(58.34% 0.132 68.9);
+  --dutch-canal: oklch(48.22% 0.086 240.3);
+  --shale-green: oklch(64.12% 0.054 165.2);
+  --acacia: oklch(88.34% 0.142 85.6);
+  --marina: oklch(56.2% 0.12 255);
+  --muskmelon: oklch(82.12% 0.112 55.4);
+  --alexandrite: oklch(45.12% 0.082 185.3);
+  --lava-falls: oklch(45.12% 0.186 28.4);
+  --dusty-rose: oklch(72.15% 0.082 355.4);
+  --tea-rose: oklch(85.34% 0.064 345.6);
+  --burnt-sienna: oklch(56.12% 0.142 42.3);
+  --lavender-blue: oklch(78.22% 0.112 275.4);
+  --desert-sun: oklch(68.34% 0.154 52.3);
+  --poppy-red: oklch(54.12% 0.212 25.4);
+  --magical-forest: oklch(34.2% 0.05 160);
+  --salted-lime: oklch(88.12% 0.154 110.3);
+  --hot-chocolate: oklch(32.12% 0.062 45.4);
+  --fanfare: oklch(45.22% 0.112 215.3);
+  --chili-oil: oklch(38.12% 0.134 32.4);
+  --fig: oklch(35.22% 0.084 315.6);
+  --bronze-mist: oklch(55.12% 0.072 85.4);
+  --lemon-grass: oklch(82.22% 0.082 105.3);
+  --brandied-melon: oklch(63.2% 0.12 40);
+  --lyons-blue: oklch(36.19% 0.124 250.6);
+  --damson: oklch(32.22% 0.094 325.4);
+  --primrose-pink: oklch(84.12% 0.082 345.3);
+  --winterberry: oklch(48.22% 0.154 355.6);
+  --bronze-brown: oklch(42.12% 0.084 65.3);
+
+  --lions-blue: var(--lyons-blue);
+}
+
+body {
+  --base: var(--lions-blue);
+  --warning: var(--acacia);
+  --success: var(--magical-forest);
+  --info: var(--marina);
+  --error: var(--amaranth);
+
+  $semantic-colors: ("warning", "success", "info", "error", "base");
+  $steps: (
+    50: (99%, 0.005),
+    100: (90%, 0.04),
+    200: (80%, 0.06),
+    300: (70%, 0.08),
+    400: (60%, 0.10),
+    600: (40%, 0.10),
+    700: (30%, 0.08),
+    800: (15%, 0.06),
+    900: (5%, 0.04)
+  );
+
+  @each $name in $semantic-colors {
+    @each $step, $values in $steps {
+      $l: nth($values, 1);
+      $c: nth($values, 2);
+      
+      // Special handling for warning lightness overrides
+      @if $name == "warning" {
+        @if $step == 600 { $l: 30%; }
+        @if $step == 700 { $l: 25%; }
+      }
+      
+      --#{$name}-#{$step}: oklch(from var(--#{$name}) #{$l} #{$c} h);
+    }
+    --#{$name}-500: var(--#{$name});
+
+    // Contrast-aware "On" colors
+    @each $step in (50, 100, 200, 300, 400, 500, 600, 700, 800, 900) {
+      --on-#{$name}-#{$step}: oklch(from var(--#{$name}-#{$step}) clamp(10%, calc((0.6 - l) * 100000%), 99%) 0 h);
+    }
+  }
+
+  --body-bg: var(--base-50);
+  --body-color: var(--base-900);
+
+  --button-background-color: var(--base-100);
+  --button-background-hover: var(--base-200);
+  --button-background-active: var(--base-300);
+  --button-text-color: var(--on-base-100);
+  --button-ghost-text-color: var(--base-800);
+  
+  $variants: ("info", "warning", "success", "error");
+  @each $v in $variants {
+    --button-ghost-#{$v}-text-color: var(--#{$v}-800);
+  }
+}
+
+body.dark,
+@media (prefers-color-scheme: dark) {
+  body:not(.light) {
+    --body-bg: var(--base-900);
+    --body-color: var(--base-50);
+
+    --button-background-color: var(--base-800);
+    --button-background-hover: var(--base-700);
+    --button-background-active: var(--base-600);
+    --button-text-color: var(--on-base-800);
+    --button-ghost-text-color: var(--base-200);
+
+    $variants: ("info", "warning", "success", "error");
+    @each $v in $variants {
+      --button-ghost-#{$v}-text-color: var(--#{$v}-200);
+    }
+  }
+}
+
+body {
+  background-color: var(--body-bg);
+  color: var(--body-color);
+}
