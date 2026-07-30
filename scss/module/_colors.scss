@@ -94,7 +94,6 @@ body {
   }
 }
 
-body.dark,
 @media (prefers-color-scheme: dark) {
   body:not(.light) {
     --body-bg: var(--base-900);
