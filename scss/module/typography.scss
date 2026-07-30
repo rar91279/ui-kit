@@ -12,5 +12,5 @@
 }
 
 body {
-  @include fonts.font($size: 14px, $family: var(--font-family-base));
+  @include fonts.font($size: 16px, $family: var(--font-family-base));
 }

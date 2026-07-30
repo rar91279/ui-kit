@@ -1,23 +1,10 @@
 @use "../mixins/fonts";
+@use "../mixins/shapes";
 
 body {
   --tooltip-bg-color: var(--base-500);
-  --tooltip-color: var(--base-50);
+  --tooltip-color: var(--on-base-500);
   --tooltip-position-area: top;
-}
-
-body.dark {
-  --tooltip-bg-color: var(--base-500);
-  --tooltip-color: var(--base-50);
-  --tooltip-position-area: top;
-}
-
-@media (prefers-color-scheme: dark) {
-  body:not(.light) {
-    --tooltip-bg-color: var(--base-500);
-    --tooltip-color: var(--base-50);
-    --tooltip-position-area: top;
-  }
 }
 
 [data-tooltip] {
@@ -58,8 +45,7 @@ body.dark {
       position-try-fallbacks: flip-block, flip-inline;
       padding: var(--s-spacing) var(--spacing);
 
-      corner-shape: squircle;
-      border-radius: var(--spacing);
+      @include shapes.squircle;
       display: inline-block;
 
       color: var(--tooltip-color);

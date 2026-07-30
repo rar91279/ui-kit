@@ -18,7 +18,7 @@
 ///   .heading {
 ///     @include font(1.25rem, 700, normal, 1.4);
 ///   }
-@mixin font($size: 14px, $weight: 400, $style: normal, $lineHeight: 1.5, $family: var(--default-font-family)) {
+@mixin font($size: 16px, $weight: 400, $style: normal, $lineHeight: 1.5, $family: var(--default-font-family)) {
     font-family: $family;
     font-size: $size;
     font-style: $style;
@@ -33,7 +33,7 @@
     font-kerning: normal;
 }
 
-/// Applies small font styling (12px) with customizable weight.
+/// Applies small font styling (14px) with customizable weight.
 ///
 /// @param {Number} $weight [400] - Font weight (100-900)
 ///
@@ -47,10 +47,10 @@
 ///     @include small-font(700);
 ///   }
 @mixin small-font($weight: 400) {
-  @include font(12px, $weight: $weight);
+  @include font(14px, $weight: $weight);
 }
 
-/// Applies extra small font styling (10px) with customizable weight.
+/// Applies extra small font styling (12px) with customizable weight.
 ///
 /// @param {Number} $weight [400] - Font weight (100-900)
 ///
@@ -64,10 +64,10 @@
 ///     @include extra-small-font(700);
 ///   }
 @mixin extra-small-font($weight: 400) {
-  @include font(10px, $weight);
+  @include font(12px, $weight);
 }
 
-/// Applies large font styling (16px) with customizable weight.
+/// Applies large font styling (20px) with customizable weight.
 ///
 /// @param {Number} $weight [400] - Font weight (100-900)
 ///
@@ -81,10 +81,10 @@
 ///     @include large-font(700);
 ///   }
 @mixin large-font($weight: 400) {
-  @include font(16px, $weight);
+  @include font(20px, $weight);
 }
 
-/// Applies extra large font styling (18px) with customizable weight.
+/// Applies extra large font styling (24px) with customizable weight.
 ///
 /// @param {Number} $weight [400] - Font weight (100-900)
 ///
@@ -98,5 +98,5 @@
 ///     @include extra-large-font(700);
 ///   }
 @mixin extra-large-font($weight: 400) {
-  @include font(18px, $weight);
+  @include font(24px, $weight);
 }
