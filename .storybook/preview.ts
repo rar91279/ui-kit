@@ -128,7 +128,7 @@ const preview: Preview = {
       container: DocsContainer,
     },
     backgrounds: {
-      disable: true,
+      disabled: true,
     },
     controls: {
       matchers: {

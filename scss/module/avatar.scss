@@ -1,0 +1,184 @@
+/**
+ * @module avatar.scss
+ * Provides styles for avatar elements including shapes, sizes, colors, and avatar stacks.
+ */
+
+@use "../mixins/fonts";
+@use "../mixins/shapes";
+
+.avatar {
+  /* Default Dimensions & Spacing */
+  --avatar-size: 2.5rem;
+  --avatar-font-size: 1rem;
+  --avatar-bg-color: var(--base-500);
+  --avatar-text-color: var(--on-base-500);
+
+  --avatar-border: 2px solid transparent;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  position: relative;
+  width: var(--avatar-size);
+  height: var(--avatar-size);
+  aspect-ratio: 1 / 1;
+
+  background-color: var(--avatar-bg-color);
+  color: var(--avatar-text-color);
+  border: var(--avatar-border);
+  @supports not (border-shape: circle()) {
+    border-radius: 999px;
+  }
+  border-shape: circle();
+
+  box-sizing: border-box;
+  font-family: inherit;
+  font-size: var(--avatar-font-size);
+  font-weight: 600;
+
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  user-select: none;
+  overflow: hidden;
+  transition: transform var(--transition-speed, 0.2s) var(--transition-timing, cubic-bezier(0.34, 1.56, 0.64, 1)),
+  box-shadow var(--transition-speed, 0.2s) var(--transition-timing, cubic-bezier(0.34, 1.56, 0.64, 1)),
+  margin-left var(--transition-speed, 0.3s) var(--transition-timing, cubic-bezier(0.34, 1.56, 0.64, 1));
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: inherit;
+  }
+
+  /* Shape Variants */
+
+  &.squircle {
+    @include shapes.squircle($radius: var(--s-spacing));
+  }
+
+  &.square {
+    border-radius: 0;
+  }
+
+  /* Size Variants */
+  &.small,
+  &.sm {
+    --avatar-size: 2rem;
+    --avatar-font-size: 0.8125rem;
+  }
+
+  &.large,
+  &.lg {
+    --avatar-size: 3.25rem;
+    --avatar-font-size: 1.25rem;
+  }
+
+  &.xlarge,
+  &.xl {
+    --avatar-size: 4rem;
+    --avatar-font-size: 1.5rem;
+  }
+
+  /* Semantic Color Variants */
+  $semantic-variants: (
+          "primary": "base",
+          "info": "info",
+          "warning": "warning",
+          "error": "error",
+          "success": "success"
+  );
+
+  @each $name, $prefix in $semantic-variants {
+    &.#{$name} {
+      --avatar-bg-color: var(--#{$prefix}-500);
+      --avatar-text-color: var(--on-#{$prefix}-500);
+    }
+  }
+}
+
+/* Avatar Stack */
+.avatar-stack,
+.avatar-group {
+  display: inline-block;
+  white-space: nowrap;
+  --margin-overflow: -2.4rem;
+  interest-delay: 0.5s;
+  counter-reset: avatar-count;
+
+  &::after {
+    content: counter(avatar-count);
+    margin-left: var(--s-spacing);
+    font-size: var(--avatar-font-size);
+    font-weight: 600;
+    color: var(--base-500);
+  }
+
+  &:hover {
+    --margin-overflow: -0.8rem;
+    .avatar {
+      &:nth-child(n+4) {
+        visibility: visible;
+        margin-left: var(--margin-overflow);
+      }
+    }
+    &::after{
+      display: none;
+    }
+  }
+  .avatar {
+    --hue: calc(196 + sibling-index() * 30);
+    --avatar-bg-color: hsl(var(--hue,) 100% 50%);
+
+    z-index: calc(sibling-count() - sibling-index());
+    counter-increment: avatar-count;
+
+    &.hover {
+      z-index: calc(sibling-count() + 1);
+    }
+
+  }
+
+  @supports not (sibling-index()) {
+    .avatar:hover {
+      z-index: 4;
+    }
+  }
+
+  .avatar {
+    margin-left: var(--margin-overflow);
+
+    border: 2px solid white;
+    box-shadow: 0 0 1px 2px var(--avatar-bg-color) ;
+
+    &:first-child {
+      margin-left: 0;
+    }
+
+    &:hover {
+      transform: translateY(-2px) scale(1.08);
+    }
+
+    &:nth-child(n+4) {
+      visibility: hidden;
+      margin-left: -2.9rem;
+    }
+  }
+
+  &.small,
+  &.sm {
+    --avatar-size: 2rem;
+  }
+
+  &.large,
+  &.lg {
+    --avatar-size: 3.25rem;
+  }
+
+  &.xlarge,
+  &.xl {
+    --avatar-size: 4rem;
+  }
+}
+

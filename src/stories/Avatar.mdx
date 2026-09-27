@@ -1,0 +1,87 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as AvatarStories from './Avatar.stories';
+
+<Meta of={AvatarStories} />
+
+# Avatar
+
+Avatars represent a user or entity using initials, images, or icons.
+
+## Usage Guidelines
+
+- **Initials**: When no avatar image is provided, display two uppercase characters (initials) centered inside the avatar.
+- **Round / Circular**: The default and recommended shape for avatars is round (`.round` or `.circle`).
+- **Color Coding**: Use semantic (`.primary`, `.info`, `.success`, `.warning`, `.error`) or theme palette colors to visually differentiate users or highlight status.
+- **Avatar Stack**: Use `.avatar-stack` to group multiple avatars with clean overlapping margins and background separation borders.
+
+## Usage
+
+Avatars are standard HTML elements styled with the `.avatar` class.
+
+```html
+<!-- Single Round Colored Avatar with 2 Uppercase Characters -->
+<div class="avatar round primary">JD</div>
+
+<!-- Avatar Stack with 5 Avatars -->
+<div class="avatar-stack">
+  <div class="avatar round primary">AL</div>
+  <div class="avatar round info">BK</div>
+  <div class="avatar round success">CR</div>
+  <div class="avatar round warning">DW</div>
+  <div class="avatar round error">EV</div>
+</div>
+```
+
+## Default Avatar
+
+A round, colored avatar with two uppercase characters.
+
+<Canvas of={AvatarStories.Default} />
+
+## Colored Variants
+
+Avatars support all semantic variants (`primary`, `info`, `success`, `warning`, `error`) as well as named theme palette colors (`mandarin-orange`, `alexandrite`, `teaberry`, etc.). Text contrast is automatically preserved across all light and dark themes using OKLCH contrast-aware calculations.
+
+<Canvas of={AvatarStories.ColoredVariants} />
+
+## Sizes
+
+Avatars come in four standard sizes: Small (`.small` - 32px), Default (40px), Large (`.large` - 52px), and Extra Large (`.xlarge` - 64px).
+
+<Canvas of={AvatarStories.Sizes} />
+
+## Shapes
+
+Avatars support Round (`.round` / `.circle`), Squircle (`.squircle`), and Square (`.square`) shapes.
+
+<Canvas of={AvatarStories.Shapes} />
+
+## Avatar Stack (5 Avatars)
+
+The `.avatar-stack` container overlaps multiple avatars horizontally with a boundary ring matching the theme background color. Hovering an individual avatar lifts and magnifies it for clear focus.
+
+<Canvas of={AvatarStories.AvatarStack} />
+
+### Avatar Stack Sizes
+
+<Canvas of={AvatarStories.StackSizes} />
+
+## Tooltip Integration
+
+Avatars can be combined with `data-tooltip` to reveal the full user name on hover.
+
+<Canvas of={AvatarStories.WithTooltip} />
+
+## Customization
+
+The avatar appearance is controlled by the following CSS variables in `scss/module/avatar.scss`:
+
+- `--avatar-size`: Sets width and height of the avatar.
+- `--avatar-font-size`: Sets the font size of initials text.
+- `--avatar-bg-color`: Background color of the avatar.
+- `--avatar-text-color`: Text color of the avatar initials.
+- `--avatar-border-radius`: Controls border rounding.
+
+## Controls
+
+<Controls />
