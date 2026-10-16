@@ -3,7 +3,6 @@
 
 x-select {
   display: block;
-  anchor-scope: --select-anchor;
 }
 
 .select-container {
@@ -13,7 +12,6 @@ x-select {
 }
 
 .select-trigger {
-  anchor-name: --select-anchor;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -83,21 +81,20 @@ x-select {
   }
 
   position: fixed;
-  position-anchor: --select-anchor;
-  position-area: bottom span-x;
+  position-area: bottom;
   position-try-fallbacks: flip-block;
   margin-top: var(--s-spacing);
   
   width: anchor-size(width);
   max-height: 300px;
-  overflow-y: auto;
+  overflow: hidden;
   box-sizing: border-box;
   
   background-color: var(--body-bg);
   color: var(--body-color);
   border: 1px solid var(--base-300);
   @include shapes.squircle;
-  padding: var(--s-spacing);
+  padding: var(--s-spacing) var(--s-spacing) var(--spacing);
   box-shadow: 0 10px 25px oklch(from var(--base-900) l c h / 0.15);
   
   /* Popover default styles override */
@@ -153,6 +150,8 @@ x-select {
   flex-direction: column;
   gap: var(--xs-spacing);
   padding: var(--xs-spacing);
+  min-height: 0;
+  overflow-y: auto;
 }
 
 .select-no-results {

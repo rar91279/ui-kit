@@ -94,21 +94,29 @@ body {
   }
 }
 
+@mixin dark-colors {
+  --body-bg: var(--base-900);
+  --body-color: var(--base-50);
+
+  --button-background-color: var(--base-800);
+  --button-background-hover: var(--base-700);
+  --button-background-active: var(--base-600);
+  --button-text-color: var(--on-base-800);
+  --button-ghost-text-color: var(--base-200);
+
+  $variants: ("info", "warning", "success", "error");
+  @each $v in $variants {
+    --button-ghost-#{$v}-text-color: var(--#{$v}-200);
+  }
+}
+
+body.dark {
+  @include dark-colors;
+}
+
 @media (prefers-color-scheme: dark) {
   body:not(.light) {
-    --body-bg: var(--base-900);
-    --body-color: var(--base-50);
-
-    --button-background-color: var(--base-800);
-    --button-background-hover: var(--base-700);
-    --button-background-active: var(--base-600);
-    --button-text-color: var(--on-base-800);
-    --button-ghost-text-color: var(--base-200);
-
-    $variants: ("info", "warning", "success", "error");
-    @each $v in $variants {
-      --button-ghost-#{$v}-text-color: var(--#{$v}-200);
-    }
+    @include dark-colors;
   }
 }
 

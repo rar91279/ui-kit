@@ -2,11 +2,10 @@ import type { Preview } from '@storybook/web-components-vite'
 import React from 'react';
 import { addons } from 'storybook/preview-api';
 import { DocsContainer } from '@storybook/addon-docs/blocks';
+import { GLOBALS_UPDATED, SET_GLOBALS } from 'storybook/internal/core-events';
+import { storybookTheme } from './scheme';
 import '../scss/style.scss';
 import '../scss/storybook.scss';
-
-// Event name for updating globals
-const UPDATE_GLOBALS = 'updateGlobals';
 
 // Function to apply theme and color scheme to the body element
 const applyThemeAndScheme = (theme: string, scheme: string) => {
@@ -44,13 +43,27 @@ const applyThemeAndScheme = (theme: string, scheme: string) => {
   }
 };
 
-// Global subscription to the Storybook channel for theme/scheme changes
-addons.getChannel().on(UPDATE_GLOBALS, ({ globals }) => {
-  if (globals) {
-    const { theme, scheme } = globals;
-    applyThemeAndScheme(theme, scheme);
-  }
-});
+// One channel subscription: body classes for stories, theme for docs pages
+let currentScheme = 'system';
+const schemeListeners = new Set<() => void>();
+const onGlobals = ({ globals }: { globals?: { theme?: string; scheme?: string } }) => {
+  if (!globals) return;
+  applyThemeAndScheme(globals.theme ?? '', globals.scheme ?? '');
+  const next = globals.scheme ?? 'system';
+  if (next === currentScheme) return;
+  currentScheme = next;
+  schemeListeners.forEach((fn) => fn());
+};
+addons.getChannel().on(SET_GLOBALS, onGlobals);
+addons.getChannel().on(GLOBALS_UPDATED, onGlobals);
+
+const ThemedDocsContainer = (props: any) => {
+  const scheme = React.useSyncExternalStore(
+    (fn) => (schemeListeners.add(fn), () => schemeListeners.delete(fn)),
+    () => currentScheme,
+  );
+  return React.createElement(DocsContainer, { ...props, theme: storybookTheme(scheme) });
+};
 
 const preview: Preview = {
   globalTypes: {
@@ -124,8 +137,7 @@ const preview: Preview = {
       source: {
         state: 'open',
       },
-      // Use the standard DocsContainer
-      container: DocsContainer,
+      container: ThemedDocsContainer,
     },
     backgrounds: {
       disabled: true,

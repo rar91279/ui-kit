@@ -105,8 +105,6 @@ export class SelectComponent extends LitElement {
     if (!this.nativeSelect) return html`<slot></slot>`;
 
     const popoverId = `select-popover-${this.instanceId}`;
-    const anchorName = `--select-anchor-${this.instanceId}`;
-    
     // Propagate semantic classes
     const semanticClasses = ['primary', 'info', 'success', 'warning', 'error', 'secondary', 'ghost']
       .filter(cls => this.nativeSelect?.classList.contains(cls) || this.classList.contains(cls))
@@ -122,7 +120,6 @@ export class SelectComponent extends LitElement {
           popovertarget="${popoverId}"
           type="button"
           ?disabled="${this.isDisabled}"
-          style="anchor-name: ${anchorName}"
         >
           <span>${this.getTriggerLabel()}</span>
         </button>
@@ -131,7 +128,6 @@ export class SelectComponent extends LitElement {
           id="${popoverId}" 
           popover="auto" 
           class="select-popover ${semanticClasses}"
-          style="position-anchor: ${anchorName}"
         >
           <div class="select-search">
             <input 
