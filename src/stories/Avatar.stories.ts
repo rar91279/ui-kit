@@ -11,16 +11,18 @@ const meta = {
       ${args.initials || 'JD'}
     </div>
   `,
+  args: {
+    initials: 'JD',
+    class: 'round primary',
+  },
   argTypes: {
     initials: {
       control: 'text',
       description: 'Two uppercased characters to display inside the avatar',
-      defaultValue: 'JD',
     },
     class: {
       control: 'text',
       description: 'CSS classes for shape, color, and size (e.g. "round primary", "round small info")',
-      defaultValue: 'round primary',
     },
   },
 } satisfies Meta;
