@@ -38,6 +38,25 @@
   --lions-blue: var(--lyons-blue);
 }
 
+$semantic-colors: ("warning", "success", "info", "error", "base");
+$all-steps: (50, 100, 200, 300, 400, 500, 600, 700, 800, 900);
+
+// Palette steps used as "on" (text) colors, picked per background via
+// contrast-color() + style queries (https://una.im/advanced-contrast-color, Method 2).
+$on-light-step: 900; // text on light backgrounds (contrast-color() → black)
+$on-dark-step: 50; // text on dark backgrounds (contrast-color() → white)
+
+// Registered so contrast-color() computes to a real <color> that style() can match.
+@each $name in $semantic-colors {
+  @each $step in $all-steps {
+    @property --contrast-#{$name}-#{$step} {
+      syntax: "<color>";
+      initial-value: white;
+      inherits: true;
+    }
+  }
+}
+
 body {
   --base: var(--lions-blue);
   --warning: var(--acacia);
@@ -45,7 +64,6 @@ body {
   --info: var(--marina);
   --error: var(--amaranth);
 
-  $semantic-colors: ("warning", "success", "info", "error", "base");
   $steps: (
     50: (99%, 0.005),
     100: (90%, 0.04),
@@ -73,9 +91,24 @@ body {
     }
     --#{$name}-500: var(--#{$name});
 
-    // Contrast-aware "On" colors
-    @each $step in (50, 100, 200, 300, 400, 500, 600, 700, 800, 900) {
+    // Contrast-aware "On" colors — fallback for browsers without
+    // contrast-color()/if(): neutral black/white via a lightness threshold.
+    @each $step in $all-steps {
       --on-#{$name}-#{$step}: oklch(from var(--#{$name}-#{$step}) clamp(10%, calc((0.6 - l) * 100000%), 99%) 0 h);
+    }
+  }
+
+  // Palette-aware "On" colors: contrast-color() acts as a light/dark detector,
+  // a style query then picks a tinted step from the same palette.
+  @supports (color: contrast-color(red)) and (color: if(style(--x): red; else: blue)) {
+    @each $name in $semantic-colors {
+      @each $step in $all-steps {
+        --contrast-#{$name}-#{$step}: contrast-color(var(--#{$name}-#{$step}));
+        --on-#{$name}-#{$step}: if(
+          style(--contrast-#{$name}-#{$step}: white): var(--#{$name}-#{$on-dark-step});
+          else: var(--#{$name}-#{$on-light-step})
+        );
+      }
     }
   }
 

@@ -32,6 +32,30 @@ Example derivation logic in `colors.css`:
 - **C (Chroma)**: Higher for mid-range colors (to make them "pop") and lower for light/dark extremes (to maintain neutrality).
 - **H (Hue)**: Inherited from the base variable, ensuring all levels belong to the same color family.
 
+## Contrast-aware "On" colors
+
+Every step has a matching text token, `--on-{name}-{step}` (e.g. `--on-base-500`). Following [Una Kravets' "Method 2: custom color palettes with style queries"](https://una.im/advanced-contrast-color), `contrast-color()` serves only as a light/dark **detector**. A style query then picks a tinted step from the **same palette** instead of plain black or white:
+
+```css
+@property --contrast-base-500 {
+  syntax: "<color>";   /* registration lets style() compare the computed color */
+  initial-value: white;
+  inherits: true;
+}
+
+body {
+  --contrast-base-500: contrast-color(var(--base-500)); /* black | white */
+  --on-base-500: if(
+    style(--contrast-base-500: white): var(--base-50);  /* dark bg → lightest step */
+    else: var(--base-900)                                /* light bg → darkest step */
+  );
+}
+```
+
+The text steps are set by `$on-dark-step` (50) and `$on-light-step` (900) in `_colors.scss`.
+
+**Fallback:** the `if()` block sits inside `@supports (contrast-color()) and (if())`. Browsers without both features get neutral black or white text from a lightness threshold: `oklch(from var(--bg) clamp(10%, calc((0.6 - l) * 100000%), 99%) 0 h)`.
+
 ## Themes
 - **Theme**: Toggle between predefined themes like **Fanfare** or **Lava Falls**.
 - **Color Scheme**: Manually switch between **Light** and **Dark** modes (or follow **System** preferences).

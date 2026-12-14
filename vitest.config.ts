@@ -42,6 +42,20 @@ export default defineConfig({
             instances: [{ browser: 'chromium' }],
           },
         }
+      },
+      {
+        // Re-runs the contrast matrix with prefers-color-scheme: dark
+        extends: true,
+        test: {
+          name: 'unit-dark',
+          include: ['src/theme-contrast.test.ts'],
+          browser: {
+            enabled: true,
+            headless: true,
+            provider: playwright({ contextOptions: { colorScheme: 'dark' } }),
+            instances: [{ browser: 'chromium' }],
+          },
+        }
       }
     ],
   },
