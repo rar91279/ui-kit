@@ -20,7 +20,7 @@ The design system is organized into several key SCSS/CSS modules located in `scs
 
 ## Theme System
 
-Themes are isolated into separate CSS files within `scss/themes/`. Each theme (e.g., `alexandrite.css`, `lava-falls.css`) defines its own set of color variables scoped to a specific body class.
+Themes are isolated into separate CSS files within `scss/themes/`. Each theme (e.g., `alexandrite.css`, `lava-falls.css`) sets `--base` scoped to a specific body class; the semantic colors (`--error`, `--success`, `--info`, `--warning`) are derived from it automatically (see Colors).
 
 ### How it works:
 1.  **Tokens**: Global color tokens are defined in `colors.css`.

@@ -1,7 +1,3 @@
 body.damson {
   --base: var(--damson);
-  --warning: var(--acacia);
-  --success: var(--magical-forest);
-  --info: var(--marina);
-  --error: var(--amaranth);
 }

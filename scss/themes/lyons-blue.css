@@ -1,7 +1,3 @@
 body.lyons-blue {
   --base: var(--lyons-blue);
-  --warning: var(--acacia);
-  --success: var(--magical-forest);
-  --info: var(--marina);
-  --error: var(--amaranth);
 }

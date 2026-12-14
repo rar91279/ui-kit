@@ -1,7 +1,3 @@
 body.bronze-mist {
   --base: var(--bronze-mist);
-  --warning: var(--acacia);
-  --success: var(--magical-forest);
-  --info: var(--marina);
-  --error: var(--amaranth);
 }

@@ -32,6 +32,23 @@ Example derivation logic in `colors.css`:
 - **C (Chroma)**: Higher for mid-range colors (to make them "pop") and lower for light/dark extremes (to maintain neutrality).
 - **H (Hue)**: Inherited from the base variable, ensuring all levels belong to the same color family.
 
+## Semantic colors derived from the theme
+
+`--error`, `--success`, `--info` and `--warning` are not fixed colors. They are derived from `--base`: **lightness and chroma follow the theme**, while the **hue is fixed** so the meaning stays recognizable (red = error, green = success, blue = info, amber = warning).
+
+```css
+--error:   oklch(from var(--base) clamp(0.42, l, 0.52) clamp(0.12, c, 0.20) 25);
+--success: oklch(from var(--base) clamp(0.40, l, 0.52) clamp(0.10, c, 0.17) 150);
+--info:    oklch(from var(--base) clamp(0.42, l, 0.52) clamp(0.10, c, 0.17) 250);
+--warning: oklch(from var(--base) clamp(0.80, l, 0.90) clamp(0.12, c, 0.17) 85);
+```
+
+- **Chroma clamp:** a muted base (e.g. Shale Green) still produces a clearly red error, and a vivid base doesn't produce garish semantic colors.
+- **Lightness clamp:** keeps the 500 step out of the mid-tone zone (≈ L 0.53–0.6), where neither light nor dark text reaches WCAG AA. Warning stays light because amber turns olive at mid lightness.
+- **Themes may still pin a color** explicitly, e.g. `body.my-theme { --error: var(--amaranth); }`.
+
+The hues and ranges live in `$semantic-derivation` in `_colors.scss`. `src/theme-contrast.test.ts` checks every theme in light and dark mode.
+
 ## Contrast-aware "On" colors
 
 Every step has a matching text token, `--on-{name}-{step}` (e.g. `--on-base-500`). Following [Una Kravets' "Method 2: custom color palettes with style queries"](https://una.im/advanced-contrast-color), `contrast-color()` serves only as a light/dark **detector**. A style query then picks a tinted step from the **same palette** instead of plain black or white:

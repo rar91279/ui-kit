@@ -8,9 +8,21 @@ import '../scss/style.scss';
  * project, which forces prefers-color-scheme: dark).
  */
 
-const themes = Object.keys(import.meta.glob('../scss/themes/*.css', { eager: true }))
+// Load theme CSS as text and inject it ourselves: side-effect CSS imports via
+// import.meta.glob are not reliably applied in browser mode.
+const themeCss = import.meta.glob<string>('../scss/themes/*.css', {
+  eager: true,
+  query: '?inline',
+  import: 'default',
+});
+
+const themes = Object.keys(themeCss)
   .map((p) => p.split('/').pop()!.replace('.css', ''))
   .sort();
+
+const themeStyle = document.createElement('style');
+themeStyle.textContent = Object.values(themeCss).join('\n');
+document.head.appendChild(themeStyle);
 
 const variants = ['', 'primary', 'info', 'warning', 'error', 'success'];
 const kinds = ['', 'secondary', 'ghost'];
@@ -67,8 +79,16 @@ describe(`Theme contrast matrix (${scheme} mode)`, () => {
     container.remove();
   });
 
-  it('discovers the themes', () => {
+  it('discovers and applies the themes', () => {
     expect(themes.length).toBeGreaterThan(0);
+    // Every theme must actually change --base, otherwise the matrix silently tests the default.
+    const bases = new Set(
+      themes.map((theme) => {
+        document.body.className = theme;
+        return getComputedStyle(document.body).getPropertyValue('--base');
+      }),
+    );
+    expect(bases.size).toBe(themes.length);
   });
 
   it.each(themes)('%s: semantic buttons and avatars meet WCAG AA', (theme) => {

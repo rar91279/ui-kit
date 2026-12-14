@@ -57,12 +57,26 @@ $on-dark-step: 50; // text on dark backgrounds (contrast-color() → white)
   }
 }
 
+// Semantic colors derived from --base: lightness and chroma follow the theme,
+// the hue stays fixed so the meaning (red = error, …) is preserved. Clamps keep
+// them recognizable on muted/extreme bases and keep text contrast in check
+// (L ≈ 0.53–0.6 is the mid-tone zone where neither light nor dark text reaches 4.5:1).
+//          hue   L min  L max  C min  C max
+$semantic-derivation: (
+  "error":   (25,  0.42,  0.52,  0.12,  0.20),
+  "success": (150, 0.40,  0.52,  0.10,  0.17),
+  "info":    (250, 0.42,  0.52,  0.10,  0.17),
+  "warning": (85,  0.80,  0.90,  0.12,  0.17),
+);
+
 body {
   --base: var(--lions-blue);
-  --warning: var(--acacia);
-  --success: var(--magical-forest);
-  --info: var(--marina);
-  --error: var(--amaranth);
+
+  // Themes may still pin a semantic color explicitly, e.g. `--error: var(--amaranth);`
+  @each $name, $d in $semantic-derivation {
+    $h: nth($d, 1);
+    --#{$name}: oklch(from var(--base) clamp(#{nth($d, 2)}, l, #{nth($d, 3)}) clamp(#{nth($d, 4)}, c, #{nth($d, 5)}) #{$h});
+  }
 
   $steps: (
     50: (99%, 0.005),

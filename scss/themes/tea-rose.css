@@ -1,7 +1,3 @@
 body.tea-rose {
   --base: var(--tea-rose);
-  --warning: var(--acacia);
-  --success: var(--magical-forest);
-  --info: var(--marina);
-  --error: var(--amaranth);
 }

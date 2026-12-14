@@ -1,7 +1,3 @@
 body.lava-falls {
   --base: var(--lava-falls);
-  --warning: var(--acacia);
-  --success: var(--magical-forest);
-  --info: var(--marina);
-  --error: var(--amaranth);
 }
